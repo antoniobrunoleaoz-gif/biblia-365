@@ -9,7 +9,7 @@ Plano de leitura da Bíblia inteira em 365 dias, na ordem cronológica dos event
 - **Contexto de cada fase**: 50 fases em 10 eras, com resumo, contexto histórico, o que observar e uma pergunta para pensar.
 - **Como as tradições leem**: em algumas fases, resumos das leituras presbiteriana, batista, católica e judaica, cada um com a fonte. São resumos escritos por IA a partir de documentos de cada tradição. Não substituem a palavra de um pastor, padre ou rabino. Confira as fontes.
 - **Notas por dia, favoritos, sublinhados, compartilhar versículo e lembrete** em arquivo de calendário (.ics).
-- **Comentários** do primeiro capítulo do dia, por link para o Bible Hub (Matthew Henry, Barnes, Gill e outros clássicos, em inglês).
+- **Nota do dia** na tela: contexto, pontos a observar e uma pergunta para cada um dos 365 dias, escritos pelo Claude (não são comentário de um autor).
 - **Backup em arquivo** (Ajustes) com aviso no Painel a cada 7 dias lidos; restaura de arquivo ou de código em texto.
 - **NVI e NTLH** por link para o Bible Gateway, já no trecho do dia, e atalhos para ferramentas gratuitas de estudo do hebraico e do grego (Bible Hub, Blue Letter Bible, STEP Bible, Sefaria).
 - O progresso, as notas e os favoritos ficam salvos **no navegador de quem usa**. Nada é enviado para este repositório.
