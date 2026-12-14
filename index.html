@@ -97,6 +97,8 @@ details.ctx summary::after{content:"+";color:var(--muted);font-size:20px;line-he
 @media (max-width:640px){.hero-in{padding:18px 16px 14px 22px}.hero-main{grid-template-columns:1fr}.dayno{flex-direction:row;align-items:baseline;gap:10px}.dayno b{font-size:68px}.reading{font-size:30px}details.ctx,.herb{padding-left:22px;padding-right:16px}}
 </style>
 <section class="pane on" id="pane-painel" aria-label="Painel">
+<style>.bkbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:15px}.bkbar[hidden]{display:none}.bkbar b{display:block}.bkbar span{color:var(--muted)}</style>
+<div class="bkbar" id="bkbar" hidden role="status"><div><b>Hora de fazer backup</b><span id="bk-why"></span> Seu progresso fica só neste aparelho. O backup é uma cópia em arquivo, para recuperar tudo se você trocar de celular ou limpar o navegador.</div><div class="srow"><button class="btn primary sm" data-act="bkfile">Baixar backup</button><button class="btn sm" data-act="bkskip">Lembrar em 3 dias</button></div></div>
   <article class="hero e" id="hero"></article>
 
 <style>
@@ -301,8 +303,8 @@ details.ctx summary::after{content:"+";color:var(--muted);font-size:20px;line-he
     <div class="fld"><label for="f-rt">Lembrete diário</label><input type="time" id="f-rt" value="07:00"><small>Gera um arquivo para o seu calendário, com um aviso por dia no horário escolhido, a partir de hoje, na ordem do seu plano.</small>
       <div class="srow"><button class="btn sm" data-act="ics">Gerar lembretes (.ics)</button><button class="btn sm" data-act="icscopy" id="b-icsc" hidden>Copiar</button></div><textarea id="f-ics" hidden readonly aria-label="Conteúdo do arquivo de lembretes"></textarea><small id="ics-msg" aria-live="polite"></small></div>
     <hr>
-    <div class="fld"><label for="f-bk">Backup do progresso e das anotações</label><textarea id="f-bk" placeholder="Gere o código para levar seu progresso a outro aparelho, ou cole um código aqui para restaurar."></textarea>
-      <div class="srow"><button class="btn sm" data-act="export">Gerar código</button><button class="btn sm" data-act="copy">Copiar</button><button class="btn sm" data-act="import">Restaurar</button></div><small id="bk-msg" aria-live="polite"></small></div>
+    <div class="fld"><label>Backup do progresso e das anotações</label><small>Seu progresso, suas anotações e seus favoritos ficam gravados só neste aparelho e neste navegador. O backup é um arquivo com uma cópia de tudo. Guarde-o onde achar seguro (e-mail, WhatsApp para você mesmo, nuvem). Se trocar de celular ou limpar os dados do navegador, use <b>Restaurar de arquivo</b> e recupere tudo.</small><small><b>Quando fazer:</b> a cada 7 dias lidos, antes de trocar de aparelho e antes de limpar o navegador. O app avisa no Painel. Restaurar substitui o progresso atual.</small><small id="bk-info" style="font-weight:600;color:var(--tx)"></small><div class="srow"><button class="btn primary sm" data-act="bkfile">Baixar arquivo de backup</button><button class="btn sm" data-act="bkpick">Restaurar de arquivo</button></div><small id="bk-msg" aria-live="polite" style="font-weight:600"></small><input type="file" id="f-bkf" accept=".json,application/json" hidden><details style="margin-top:10px"><summary style="cursor:pointer;font-size:14px">Usar código em texto</summary><textarea id="f-bk" placeholder="Gere o código para levar seu progresso a outro aparelho, ou cole um código aqui para restaurar."></textarea>
+      <div class="srow"><button class="btn sm" data-act="export">Gerar código</button><button class="btn sm" data-act="copy">Copiar</button><button class="btn sm" data-act="import">Restaurar</button></div></details></div>
     <div class="srow" style="justify-content:space-between;margin-top:6px"><button class="btn sm" data-act="reset" id="b-reset">Zerar progresso</button><button class="btn primary sm" data-act="close">Concluir</button></div>
   </div>
 </div>
@@ -657,7 +659,7 @@ function renderBooks(){
   });
   $('books').innerHTML=h;
 }
-function renderPainel(){renderHero();renderTiles();renderEras();renderCal();renderBooks()}
+function renderPainel(){renderHero();renderTiles();renderEras();renderCal();renderBooks();bkUpd()}
 
 // ---- plano ----
 var planEra=-1,planQ='',INDEX=[];
@@ -740,14 +742,22 @@ document.addEventListener('click',function(e){
   else if(a==='icscopy'){var q=$('f-ics');q.select();try{navigator.clipboard.writeText(q.value).then(function(){$('ics-msg').textContent='Conteúdo copiado.'},function(){$('ics-msg').textContent='Selecione o texto acima e copie manualmente.'})}catch(x){$('ics-msg').textContent='Selecione o texto acima e copie manualmente.'}}
   else if(a==='settings'){openSettings()}
   else if(a==='close'){closeSettings()}
+  else if(a==='bkfile'){bkDo()}
+  else if(a==='bkpick'){$('f-bkf').click()}
+  else if(a==='bkskip'){var q=new Date();q.setDate(q.getDate()+3);S.bks=iso(q);save();bkUpd()}
   else if(a==='export'){$('f-bk').value=btoa(unescape(encodeURIComponent(JSON.stringify({s:S.start,p:S.pace,r:S.read,n:S.notes,f:S.fav,h:S.hl,m:S.rem}))));msg('Código gerado. Guarde-o em um lugar seguro.')}
   else if(a==='copy'){var v=$('f-bk').value;if(!v){msg('Gere o código primeiro.');return}try{navigator.clipboard.writeText(v).then(function(){msg('Código copiado.')},function(){msg('Não foi possível copiar. Selecione o texto e copie manualmente.')})}catch(x){msg('Não foi possível copiar. Selecione o texto e copie manualmente.')}}
   else if(a==='import'){try{var o=JSON.parse(decodeURIComponent(escape(atob($('f-bk').value.trim()))));if(!o||typeof o.r!=='object')throw 0;S.start=/^\d{4}-\d\d-\d\d$/.test(o.s)?o.s:S.start;S.pace=[5,6,7].indexOf(+o.p)>-1?+o.p:7;S.read=o.r;if(o.n&&typeof o.n==='object')S.notes=o.n;if(o.f&&typeof o.f==='object')S.fav=o.f;if(o.h&&typeof o.h==='object')S.hl=o.h;if(/^\d\d:\d\d$/.test(o.m||''))S.rem=o.m;touchAll();calc();fillSettings();renderAll();msg('Progresso restaurado.')}catch(x){msg('Código inválido. Confira se colou tudo.')}}
   else if(a==='reset'){if(t.dataset.arm){S.read={};touch('state');renderAll();t.textContent='Zerar progresso';delete t.dataset.arm;msg('Progresso zerado.')}else{t.dataset.arm=1;t.textContent='Toque de novo para confirmar'}}
 });
+function bkData(){return {app:'biblia-365',v:1,s:S.start,p:S.pace,r:S.read,n:S.notes,f:S.fav,h:S.hl,m:S.rem}}
+function bkDo(){try{var d=todayStr(),b=new Blob([JSON.stringify(bkData())],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='biblia-365-backup-'+d+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000);S.bk=d;S.bkn=Object.keys(S.read).length;delete S.bks;save();bkUpd();msg('Arquivo gerado. Procure em Downloads (no iPhone, em Arquivos) e guarde em um lugar seguro.')}catch(x){msg('Não foi possível gerar o arquivo neste navegador. Use o código em texto, logo abaixo.')}}
+function applyBk(o){S.start=/^\d{4}-\d\d-\d\d$/.test(o.s)?o.s:S.start;S.pace=[5,6,7].indexOf(+o.p)>-1?+o.p:7;S.read=o.r;if(o.n&&typeof o.n==='object')S.notes=o.n;if(o.f&&typeof o.f==='object')S.fav=o.f;if(o.h&&typeof o.h==='object')S.hl=o.h;if(/^\d\d:\d\d$/.test(o.m||''))S.rem=o.m;S.bk=todayStr();S.bkn=Object.keys(S.read).length;touchAll();calc();fillSettings();renderAll()}
+function bkUpd(){var n=Object.keys(S.read).length,el=$('bkbar'),inf=$('bk-info'),t=todayStr();if(inf)inf.textContent=S.bk?'Último backup: '+fmt(S.bk,{day:'numeric',month:'long',year:'numeric'})+'.':'Você ainda não fez nenhum backup neste aparelho.';if(!el)return;var due=S.bk?(n-(S.bkn||0)>=7):n>=3;if(due&&S.bks&&S.bks>t)due=false;el.hidden=!due;if(due)$('bk-why').textContent=S.bk?' Você leu '+(n-(S.bkn||0))+' dias desde o último backup.':' Você já leu '+n+' dias e ainda não fez backup.'}
+document.addEventListener('change',function(e){if(!e.target||e.target.id!=='f-bkf')return;var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||typeof o.r!=='object')throw 0;applyBk(o);msg('Progresso restaurado do arquivo.')}catch(x){msg('Arquivo inválido. Use um arquivo gerado pelo botão de backup.')}e.target.value=''};r.readAsText(f)});
 function msg(s){$('bk-msg').textContent=s}
 function fillSettings(){$('f-start').value=S.start;$('f-pace').value=S.pace;$('f-rt').value=S.rem}
-function openSettings(){fillSettings();msg('');var r=$('b-reset');r.textContent='Zerar progresso';delete r.dataset.arm;$('ov').classList.add('on')}
+function openSettings(){fillSettings();msg('');bkUpd();var r=$('b-reset');r.textContent='Zerar progresso';delete r.dataset.arm;$('ov').classList.add('on')}
 function closeSettings(){$('ov').classList.remove('on')}
 $('ov').addEventListener('click',function(e){if(e.target===this)closeSettings()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSettings()});
