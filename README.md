@@ -17,6 +17,7 @@ Plano de leitura da Bíblia inteira em 365 dias, na ordem cronológica dos event
 
 Os textos são carregados por `fetch`, então o app precisa ser servido por HTTP. Abrir o `index.html` com duplo clique não carrega o texto bíblico.
 
+- **Online:** https://antoniobrunoleaoz-gif.github.io/biblia-365/
 - **GitHub Pages:** em *Settings → Pages*, escolha a branch `main` e a pasta `/ (root)`.
 - **Local:** na pasta do projeto, rode `python3 -m http.server` e abra `http://localhost:8000`.
 
