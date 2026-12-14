@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bíblia cronológica em um ano</title>
+<meta name="claude:search" content="Plano de leitura da Bíblia inteira em 365 dias, na ordem em que os eventos aconteceram. Painel com a leitura do dia e o texto bíblico (Bíblia Livre e Bíblia Portuguesa Mundial) dentro do app, contexto de cada fase, sequência, progresso por livro e calendário do ano. Parecido com um app de plano de leitura bíblica cronológica, em português. Traz links para ler o dia na NVI e na NTLH e ferramentas gratuitas de estudo do hebraico e do grego. Em várias fases mostra como as tradições presbiteriana, batista, católica e judaica leem o texto, com a fonte de cada resumo.">
+<style>
+/* Modelo B: preto, dourado e prata; Times New Roman em tudo; menu lateral preto. */
+:root{--bg:#DADCE0;--surface:#ECEDEF;--ink:#161616;--muted:#3F4247;--line:#B4B7BD;--accent:#C9A227;--accent-ink:#6A500F;--good:#2F5D3A;--warn:#8A3B12;--shadow:none;--side:#0D0D0D;--disp:"Times New Roman",Times,serif;--body:"Times New Roman",Times,serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0A0A;--surface:#141416;--ink:#EDEBE4;--muted:#C4C7CC;--line:#34363B;--accent:#D4AF37;--accent-ink:#D4AF37;--good:#8FC79A;--warn:#E0A36A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A0A0A;--surface:#141416;--ink:#EDEBE4;--muted:#C4C7CC;--line:#34363B;--accent:#D4AF37;--accent-ink:#D4AF37;--good:#8FC79A;--warn:#E0A36A;color-scheme:dark}
+*{--fill:var(--accent);--tint:color-mix(in srgb,var(--accent) 18%,transparent);--tx:var(--accent-ink)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;text-wrap:balance}button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 56px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 0 10px}
+.brand h1{font:400 34px/1 var(--disp);letter-spacing:-.01em}.brand p{color:var(--muted);font-size:14px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--muted)}.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.primary.done{background:var(--good);border-color:var(--good);color:#fff}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn[disabled]{opacity:.45;cursor:default}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:6px 0 20px;overflow-x:auto}
+nav.tabs button{background:none;border:0;padding:12px 14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+section.pane{display:none}section.pane.on{display:block}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--tx);font-size:13px;font-weight:600}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--fill)}
+/* ---- Modelo B: menu lateral preto, área de leitura em prata ---- */
+.wrap{max-width:none;padding:0;display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto 1fr;min-height:100vh}
+.wrap::before{content:"";grid-column:1;grid-row:1/-1;background:var(--side)}
+.wrap>header.top,.wrap>nav.tabs,.wrap>.sidefoot{grid-column:1;position:relative;z-index:1;background:none;border:0;margin:0}
+.wrap>header.top{grid-row:1;padding:44px 28px 24px;margin:0 0 0;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--accent)}
+.wrap>header.top{margin:0 28px;padding:44px 0 24px}
+.brand h1{font:400 40px/1.05 var(--disp);color:var(--accent);letter-spacing:0}.brand p{color:#C4C7CC;font-size:17px;font-style:italic}
+.wrap>nav.tabs{grid-row:2;flex-direction:column;gap:6px;padding:28px 20px;overflow:visible}
+nav.tabs button{font:400 22px/1 var(--body);color:#C4C7CC;padding:13px 16px;border:0;text-align:left;margin:0;border-radius:0;border-bottom:0}
+nav.tabs button:hover{color:#fff}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:#0D0D0D;font-weight:700;border-bottom:0}
+.sidefoot{grid-row:3;align-self:end;padding:0 28px 36px;display:flex;flex-direction:column;gap:12px}
+.sidefoot .btn{background:none;border:0;border-top:1px solid #3A3D42;border-radius:0;color:#C4C7CC;justify-content:flex-start;padding:16px 0;min-height:0;font:400 22px/1 var(--body)}
+.sidefoot .btn:hover{color:#fff}
+.sidefoot .sp{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#C4C7CC}
+.sidefoot .sb{height:8px;background:#2B2D31}.sidefoot .sb i{display:block;height:8px;background:var(--accent);width:0}
+.sidefoot .sn{font-size:18px;color:#C4C7CC}
+.wrap>section.pane{grid-column:2;grid-row:1/-1;padding:48px 56px 72px;max-width:1120px;width:100%}
+.wrap>.pane+.pane{margin-top:0}
+@media (max-width:900px){
+ .wrap{display:block;min-height:0}.wrap::before{display:none}
+ .wrap>header.top,.wrap>nav.tabs,.wrap>.sidefoot{background:var(--side)}
+ .wrap>header.top{margin:0;padding:22px 20px 14px;border:0}.brand h1{font-size:32px}
+ .wrap>nav.tabs{flex-direction:row;padding:0 12px 10px;overflow-x:auto;gap:4px}nav.tabs button{font-size:19px;padding:10px 14px}
+ .wrap>section.pane{padding:20px 16px 48px}
+ .wrap>.sidefoot{flex-direction:row;align-items:center;justify-content:space-between;padding:0 20px 14px;gap:12px}.sidefoot .btn{border:0;padding:6px 0;font-size:19px}.sidefoot .pg{display:none}
+}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Bíblia em um ano</h1><p>Ordem cronológica, 365 dias, cerca de 12 minutos por dia</p></div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button role="tab" data-act="tab" data-tab="painel" aria-selected="true">Painel</button>
+    <button role="tab" data-act="tab" data-tab="plano" aria-selected="false">Plano</button>
+    <button role="tab" data-act="tab" data-tab="contexto" aria-selected="false">Contexto</button>
+    <button role="tab" data-act="tab" data-tab="anot" aria-selected="false">Anotações</button>
+    <button role="tab" data-act="tab" data-tab="guia" aria-selected="false">Guia</button>
+  </nav>
+  <div class="sidefoot">
+    <div class="pg" style="display:flex;flex-direction:column;gap:10px"><div class="sp">Progresso</div><div class="sb"><i id="sb-i"></i></div><div class="sn" id="sb-n"></div><div class="sn" id="sync-s" style="font-size:15px;font-style:italic"></div></div>
+    <button class="btn" data-act="settings" aria-haspopup="dialog">Ajustes</button>
+  </div>
+
+<!-- ============ PAINEL ============ -->
+<style>
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--fill)}
+.hero-in{padding:22px 22px 18px 28px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}.hero-top .ph{color:var(--muted);font-size:14px}
+.hero-main{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:start}
+.dayno{display:flex;flex-direction:column;line-height:.9}.dayno small{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.dayno b{font:400 104px/.95 var(--disp);color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.dayno span{font-size:13px;color:var(--muted);margin-top:2px}
+.date{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:var(--accent);color:#1b1200;font-weight:700;font-size:12px;border-radius:6px;padding:1px 7px}.tag.soft{background:var(--tint);color:var(--tx)}
+.reading{font:400 36px/1.12 var(--disp);margin:6px 0 4px;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted)}
+.hl{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.hl li{background:var(--tint);color:var(--tx);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:500}.hl b{font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.think{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px}.think b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:2px}
+details.ctx{border-top:1px solid var(--line);padding:0 22px 0 28px}details.ctx summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.ctx summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1}details.ctx[open] summary::after{content:"–"}
+.ctxb{padding:0 0 18px;max-width:68ch}.ctxb p+p,.ctxb ul{margin-top:10px}.ctxb ul{padding-left:18px}.ctxb li{margin:3px 0}.ctxb .res{font-weight:600}
+.herb{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 14px 28px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--surface))}
+@media (max-width:640px){.hero-in{padding:18px 16px 14px 22px}.hero-main{grid-template-columns:1fr}.dayno{flex-direction:row;align-items:baseline;gap:10px}.dayno b{font-size:68px}.reading{font-size:30px}details.ctx,.herb{padding-left:22px;padding-right:16px}}
+</style>
+<section class="pane on" id="pane-painel" aria-label="Painel">
+  <article class="hero e" id="hero"></article>
+
+<style>
+.txt{margin-top:14px;--fs:18px}.txt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.txt-c{display:flex;gap:6px;flex-wrap:wrap}.tr{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tr button{font:600 13px/1 var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}.tr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.tr a.xl{font:600 13px/1 var(--body);padding:8px 12px;border-radius:999px;border:1px dashed var(--muted);background:transparent;color:var(--muted);text-decoration:none}.tr a.xl:hover{color:var(--ink);border-color:var(--ink)}.txt-b .ttl{display:block;font-style:italic;color:var(--muted);margin:0 0 .4em}.txt-cr{margin-top:22px;font-size:13px;color:var(--muted);max-width:68ch}.txt-c .btn[aria-pressed="false"]{color:var(--muted)}
+.txt-b{max-width:68ch;font-size:var(--fs);line-height:1.8}.txt-b h3{font:400 28px/1.1 var(--disp);color:var(--tx);margin:26px 0 8px}.txt-b h3:first-child{margin-top:6px}
+.txt-b p{margin:0}.txt-b .v{margin-right:0}.txt-b sup{font-size:.62em;font-weight:700;color:var(--tx);margin-right:.25em;vertical-align:.42em;line-height:0;font-variant-numeric:tabular-nums}
+.txt-b.nonum sup{display:none}.txt-b .load{color:var(--muted);font-size:15px}
+.txt .src{margin-top:18px;font-size:12.5px;color:var(--muted)}
+</style>
+  <section class="card txt" id="txt" aria-label="Texto do dia">
+    <div class="txt-h"><h2>Texto do dia</h2><div class="txt-c"><button class="btn sm" data-act="fs-" aria-label="Diminuir a letra">A−</button><button class="btn sm" data-act="fs+" aria-label="Aumentar a letra">A+</button><button class="btn sm" data-act="vn" id="b-vn" aria-pressed="true">Versículos</button></div></div>
+    <div class="tr" id="tr" role="group" aria-label="Tradução"><button data-act="tr" data-v="bl">Bíblia Livre</button><button data-act="tr" data-v="bpm">Port. Mundial</button><a class="xl" id="x-nvi" href="https://www.biblegateway.com/" target="_blank" rel="noopener" title="Abre o trecho do dia na NVI, em outra aba">NVI ↗</a><a class="xl" id="x-ntlh" href="https://www.biblegateway.com/" target="_blank" rel="noopener" title="Abre o trecho do dia na NTLH, em outra aba">NTLH ↗</a></div>
+    <div class="txt-b" id="txt-b" aria-live="polite"></div>
+    <p class="txt-cr" id="txt-cr"></p>
+    <p class="txt-cr" id="txt-hint">Toque em um versículo para favoritar (★), sublinhar ou compartilhar.</p>
+    <p class="txt-cr" id="txt-ext">NVI e NTLH têm direitos autorais (Biblica e Sociedade Bíblica do Brasil), por isso abrem no Bible Gateway, em outra aba, já no trecho do dia.</p>
+    <p class="txt-cr" id="txt-tools">Estudo do dia: <a id="x-bh" href="https://biblehub.com/" target="_blank" rel="noopener">Bible Hub, interlinear em hebraico ou grego (capítulo inicial)</a> · <a href="https://www.stepbible.org/" target="_blank" rel="noopener">STEP Bible</a> · <a href="https://www.blueletterbible.org/" target="_blank" rel="noopener">Blue Letter Bible</a> · <a href="https://www.sefaria.org/" target="_blank" rel="noopener">Sefaria</a>. Veja todas na aba Guia.</p>
+  </section>
+  <section class="card note" id="note" aria-label="Anotações do dia">
+    <h2>Minhas anotações do dia</h2>
+    <label for="note-t" class="sr" style="position:absolute;left:-9999px">Anotações do dia</label>
+    <textarea id="note-t" placeholder="O que chamou sua atenção hoje? Uma pergunta, uma oração, uma decisão."></textarea>
+    <small id="note-s" aria-live="polite">As anotações ficam salvas neste aparelho.</small>
+  </section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.tile h3{font:600 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tile .big{font:400 40px/1 var(--disp);margin-top:8px;font-variant-numeric:tabular-nums}.tile .big small{font:500 14px var(--body);color:var(--muted)}
+.tile .sub{font-size:13px;color:var(--muted);margin-top:6px}
+.ring{display:flex;align-items:center;gap:12px}.ring svg{flex:none}.ring .big{margin-top:0}
+.bar{height:6px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.pill{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700}.pill.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}.pill.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}.pill.idle{background:var(--line);color:var(--muted)}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile .big{white-space:nowrap}@media (max-width:520px){.ring{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+  <div class="tiles" id="tiles"></div>
+
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.card h2{font:400 26px/1.1 var(--disp)}.card .lead{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.strip{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:6px 0 16px}.strip span{display:block;position:relative;background:var(--tint)}.strip span i{position:absolute;inset:0 auto 0 0;background:var(--fill)}
+.strip span.now::after{content:"";position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--accent);left:var(--pos);border-radius:2px;box-shadow:0 0 0 2px var(--surface)}
+.eras{display:grid;gap:8px}
+.era{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;font-size:14px}.era .n{font-weight:600;display:flex;align-items:center;gap:8px}.era .n::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--fill);flex:none}
+.era .tr{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}.era .tr i{display:block;height:100%;background:var(--fill);border-radius:99px}.era .c{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+@media (max-width:520px){.era{grid-template-columns:110px 1fr 56px;gap:8px;font-size:13px}}
+.cal{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:3px}
+.cal button{aspect-ratio:1;border:0;padding:0;border-radius:3px;background:var(--tint);cursor:pointer;position:relative}
+.cal button.r{background:var(--fill)}.cal button.cur{outline:2px solid var(--accent);outline-offset:1px;z-index:1}.cal button.sel{box-shadow:0 0 0 2px var(--ink)}
+@media (max-width:720px){.cal{grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}.books h3{grid-column:1/-1;font:600 12px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:10px 0 2px}.books h3:first-child{margin-top:0}
+.bk{position:relative;height:40px;border-radius:8px;background:var(--tint);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:var(--tx)}
+.bk i{position:absolute;inset:auto 0 0 0;background:var(--fill);opacity:.55}.bk span{position:relative}.bk.full{background:var(--fill);color:#fff}.bk.full i{display:none}
+</style>
+  <div class="card"><h2>O ano em uma faixa</h2><p class="lead">Cada bloco é uma era da história bíblica. A marca dourada mostra onde você está hoje.</p>
+    <div class="strip" id="strip" aria-hidden="true"></div><div class="eras" id="eras"></div></div>
+  <div class="card"><h2>Calendário de leitura</h2><p class="lead">Toque em um dia para abrir a leitura. Quadrados preenchidos são dias lidos.</p>
+    <div class="cal" id="cal"></div><div class="legend"><span><i style="background:var(--tint)"></i>Pendente</span><span><i style="background:var(--fill);--h:220"></i>Lido</span><span><i style="outline:2px solid var(--accent);outline-offset:1px;background:var(--tint)"></i>Hoje</span></div></div>
+  <div class="card"><h2>Os 66 livros</h2><p class="lead">O preenchimento mostra quantos capítulos de cada livro você já leu.</p><div class="books" id="books"></div></div>
+</section>
+
+<!-- ============ PLANO ============ -->
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1 1 220px;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--surface)}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}.fchips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.fchips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pgh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 6px;padding-left:10px;border-left:4px solid var(--fill)}.pgh h3{font:400 24px/1.1 var(--disp)}.pgh span{font-size:13px;color:var(--muted);white-space:nowrap}
+.row{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px}
+.row.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.row .ck{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;color:transparent}
+.row.read .ck{background:var(--fill);border-color:var(--fill);color:#fff}.row .bd{min-width:0;cursor:pointer;background:none;border:0;text-align:left;padding:2px 0}
+.row .bd b{display:block;font-weight:600;font-size:15px}.row .bd small{color:var(--muted);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .dn{text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.row .dn b{display:block;color:var(--ink);font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+</style>
+<section class="pane" id="pane-plano" aria-label="Plano">
+  <div class="tools"><input type="search" id="q" placeholder="Buscar livro, capítulo ou tema (ex.: Davi, Salmo 23, Pentecostes)" aria-label="Buscar no plano"><button class="btn sm" data-act="gotoday">Ir para hoje</button></div>
+  <div class="fchips" id="fchips"></div>
+  <div id="plist"></div>
+</section>
+
+<!-- ============ CONTEXTO ============ -->
+<style>
+.eh{margin:30px 0 10px;display:flex;flex-direction:column;gap:2px}.eh h2{font:400 32px/1.05 var(--disp);color:var(--tx)}.eh p{color:var(--muted);font-size:14px;max-width:60ch}
+.pc{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--fill);border-radius:14px;padding:14px 16px;margin-top:10px}
+.pc header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.pc h3{font:400 24px/1.1 var(--disp)}.pc .per{font-size:13px;color:var(--muted)}
+.pc .res{margin-top:6px}.pc details{margin-top:8px}.pc summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--tx)}.pc .more{margin-top:8px;max-width:68ch;font-size:15px}.pc .more ul{padding-left:18px;margin:8px 0}
+.pc .q{margin-top:10px;font-size:14px;background:var(--bg);padding:9px 12px;border-radius:10px}.pc .foot{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+</style>
+<section class="pane" id="pane-contexto" aria-label="Contexto"><div id="clist"></div></section>
+
+<!-- ============ GUIA ============ -->
+<style>
+.guia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guia .card{margin:0}.guia .card h2{margin-bottom:8px}.guia p,.guia li{font-size:15px}.guia ul{padding-left:18px;margin:8px 0 0}.guia li{margin:5px 0}.guia .wide{grid-column:1/-1}.guia a,.txt-cr a{color:var(--accent-ink);text-decoration:underline}.trg{display:grid;gap:10px;margin-top:10px}.tri{background:var(--bg);padding:10px 14px;border-left:4px solid var(--accent)}.tri b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.tri p{margin:4px 0 4px;font-size:17px;line-height:1.55}.tri small{display:block;color:var(--muted);font-size:14px}.tnote{font-size:14px;color:var(--muted);max-width:68ch}.guia .card h2+p{margin-bottom:6px}
+@media (max-width:760px){.guia{grid-template-columns:1fr}}
+</style>
+<section class="pane" id="pane-anot" aria-label="Anotações"><div id="alist"></div></section>
+<section class="pane" id="pane-guia" aria-label="Guia">
+  <div class="guia">
+    <div class="card"><h2>Como usar</h2><ul>
+      <li>Abra o <b>Painel</b>, leia o trecho do dia e toque em <b>Marcar como lido</b>.</li>
+      <li>O <b>texto do dia</b> aparece logo abaixo da leitura. Use <b>A−</b> e <b>A+</b> para ajustar a letra e <b>Versículos</b> para ocultar os números.</li>
+      <li>Cada fase tem um contexto curto e uma pergunta. Leia o contexto antes de começar a fase e volte à pergunta no fim do dia.</li>
+      <li>Atrasou? Use <b>Próximo pendente</b>. O plano segue o seu ritmo, não o calendário.</li></ul></div>
+    <div class="card"><h2>Possibilidades de ritmo</h2><ul>
+      <li><b>7 dias por semana:</b> termina em 365 dias.</li>
+      <li><b>6 dias:</b> domingo livre para descanso ou para recuperar atrasos (cerca de 14 meses).</li>
+      <li><b>5 dias:</b> de segunda a sexta (cerca de 17 meses). Escolha em Ajustes.</li>
+      <li><b>Dois anos:</b> leia só a primeira metade do trecho de manhã e a segunda à noite.</li>
+      <li><b>Só o Novo Testamento:</b> comece na fase “O nascimento de Jesus” (Contexto → Jesus).</li></ul></div>
+    <div class="card"><h2>Em grupo, igreja ou família</h2><ul>
+      <li>Combine uma data de início e usem o mesmo dia do plano.</li>
+      <li>Uma vez por semana, discutam as perguntas das fases em curso.</li>
+      <li>Para ouvir em vez de ler, abra o mesmo trecho em um aplicativo de áudio da Bíblia.</li>
+      <li>O progresso fica salvo só no navegador de cada pessoa; quem receber o link começa do zero.</li></ul></div>
+    <div class="card"><h2>De onde vem este plano</h2>
+      <p>A ordem segue a lógica dos planos cronológicos conhecidos (Blue Letter Bible, plano em português da IP Rio Preto, Eden to Eternity): Jó depois de Gênesis 11, Salmos junto da vida de Davi, profetas dentro do reinado em que atuaram, Evangelhos e cartas na sequência da história.</p>
+      <p style="margin-top:8px">A divisão em 365 dias foi calculada por número de versículos e conferida: os 1.189 capítulos aparecem uma única vez. Datas são aproximadas e várias são debatidas. O encaixe de salmos, profetas menores e Evangelhos é uma aproximação, como em todo plano cronológico.</p></div>
+    <div class="card wide"><h2>Sobre o texto</h2>
+      <p>O texto do dia pode ser lido em duas traduções, que você troca no cartão “Texto do dia”. A escolha fica salva neste aparelho.</p><p style="margin-top:8px"><b>Bíblia Livre</b> (2018), de Diego Santos, Mario Sérgio e Marco Teles, atualizada a partir de Almeida (edição Textus Receptus). Licença Creative Commons Atribuição 4.0 Brasil. Traz os títulos dos salmos. Falta o versículo Atos 28:29, que o arquivo deixa vazio.</p><p style="margin-top:8px"><b>Bíblia Portuguesa Mundial</b>, em domínio público e ainda em revisão. É uma tradução mais moderna, que segue o texto majoritário: alguns versículos ficam em branco ou mudam de lugar (por exemplo, o final de Romanos aparece em Romanos 14), e por isso a numeração de alguns capítulos difere da outra tradução.</p><p style="margin-top:8px"><b>NVI e NTLH.</b> A Nova Versão Internacional (Biblica) e a Nova Tradução na Linguagem de Hoje (Sociedade Bíblica do Brasil) são protegidas por direitos autorais e não estão dentro do app. No cartão “Texto do dia” elas aparecem como atalhos que abrem o trecho de cada dia no Bible Gateway, em outra aba.</p><p style="margin-top:8px">A numeração de alguns versículos segue o costume em português e difere da inglesa: por exemplo Juízes 5, 1 Samuel 20, 2 Coríntios 13, 3 João e Apocalipse 12. As notas de rodapé das duas traduções do eBible.org não foram incluídas.</p></div>
+    <div class="card wide"><h2>Como as tradições leem</h2>
+      <p>Em algumas fases do plano há um bloco “Como as tradições leem”, com resumos das leituras presbiteriana, batista, católica e judaica. Os resumos foram escritos pelo Claude a partir de documentos de cada tradição, e cada trecho indica a fonte.</p>
+      <ul>
+        <li><b>Presbiteriana:</b> Confissão de Fé e Breve Catecismo de Westminster.</li>
+        <li><b>Batista:</b> Baptist Faith and Message 2000, da Convenção Batista do Sul dos EUA. As igrejas batistas brasileiras têm a Declaração Doutrinária da CBB, que não consultei, e batistas diferentes podem pensar diferente.</li>
+        <li><b>Católica:</b> Catecismo da Igreja Católica e constituição Dei Verbum.</li>
+        <li><b>Judaica:</b> Talmude, Mishná e Rashi, com apoio de sites como Sefaria e My Jewish Learning.</li>
+      </ul>
+      <p style="margin-top:10px"><b>Limites:</b> só aparecem as tradições que têm uma ênfase própria na fase, então muitas fases não têm o bloco. É um resumo e pode errar em detalhes. Confira a fonte e, se puder, converse com um pastor, padre ou rabino. O bloco descreve as leituras e não coloca as tradições em ordem de valor.</p></div>
+    <div class="card wide"><h2>Ferramentas gratuitas de estudo</h2>
+      <p>Para conferir uma palavra no hebraico, no aramaico ou no grego, ou comparar traduções. No Painel, o cartão “Texto do dia” já traz atalhos para o trecho de hoje.</p>
+      <ul>
+        <li><a href="https://biblehub.com/" target="_blank" rel="noopener">Bible Hub</a>: texto interlinear, léxicos e traduções lado a lado.</li>
+        <li><a href="https://www.blueletterbible.org/" target="_blank" rel="noopener">Blue Letter Bible</a>: interlinear, concordância e dicionários.</li>
+        <li><a href="https://www.stepbible.org/" target="_blank" rel="noopener">STEP Bible</a>: ferramentas da Tyndale House, com hebraico, grego e léxicos.</li>
+        <li><a href="https://www.sefaria.org/" target="_blank" rel="noopener">Sefaria</a>: Tanakh em hebraico, Targuns (traduções aramaicas) e comentários judaicos.</li>
+        <li><a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a>: NVI e NTLH em português e comparação de traduções.</li>
+        <li><a href="https://www.perseus.tufts.edu/hopper/" target="_blank" rel="noopener">Perseus Digital Library</a>: dicionários de grego e textos gregos antigos, para ver como uma palavra era usada.</li>
+      </ul>
+      <p style="margin-top:10px"><b>Roteiro para cada passagem:</b> leia em duas ou três traduções, marque onde elas divergem, veja a palavra no interlinear, confira outros usos dela e escolha o sentido que melhor se encaixa no contexto. O dicionário Strong é simplificado, então prefira léxicos acadêmicos quando puder.</p></div>
+    <div class="card wide"><h2>Dias mais longos</h2><p id="longest"></p></div>
+  </div>
+</section>
+</div>
+
+<style>
+/* Modelo B: cantos retos, cartão do dia em preto, fios dourados */
+.btn{border-radius:0;font-weight:700}.btn.sm{font-size:16px}
+.hero{background:#0D0D0D;color:#EDEBE4;border:0;border-radius:0;--ink:#EDEBE4;--muted:#C4C7CC;--line:#34363B;--surface:#0D0D0D;--bg:#161618;--tx:#D4AF37;--accent-ink:#D4AF37;--tint:rgba(212,175,55,.16)}
+.hero .btn{background:transparent;border-color:#C4C7CC;color:#C4C7CC}.hero .btn:hover{border-color:#fff;color:#fff}
+.hero .btn.primary{background:#C9A227;border-color:#C9A227;color:#0D0D0D}.hero .btn.primary.done{background:transparent;color:#D4AF37;border-color:#D4AF37}
+.hero .tag{color:#0D0D0D}
+.reading{font-size:42px}.meta,.date,.hero-top .ph{font-size:16px}
+.tile{border-radius:0;border:0;border-top:4px solid var(--ink)}.tile:nth-child(even){border-top-color:var(--accent)}
+.tile h3{font:400 14px/1.2 var(--body);letter-spacing:.2em}.tile .sub{font-size:16px}.tile .big small{font-size:17px}
+.card{border-radius:0}.txt{border-left:6px solid var(--accent)}
+.txt-b h3{font-size:30px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile{border-top-color:#C4C7CC}:root:not([data-theme="light"]) .tile:nth-child(even){border-top-color:var(--accent)}}
+:root[data-theme="dark"] .tile{border-top-color:#C4C7CC}:root[data-theme="dark"] .tile:nth-child(even){border-top-color:var(--accent)}
+</style>
+<style>
+/* anotações, favoritos, sublinhados, compartilhar */
+.txt-b .v{cursor:pointer;border-radius:2px}.txt-b .v:hover{background:var(--tint)}.txt-b .v.sel{background:var(--tint);outline:1px solid var(--accent);outline-offset:1px}
+.txt-b .v .st{display:none;color:var(--accent);font-size:.78em;margin-right:.2em;vertical-align:.1em}.txt-b .v.fav .st{display:inline}
+.txt-b .v.ul .vt{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.vbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0D0D0D;color:#EDEBE4;border-top:3px solid var(--accent);padding:12px 24px 12px 304px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vbar[hidden]{display:none}.vbar .vr{font-size:19px;margin-right:auto;min-width:0}
+.vbar button{background:transparent;border:1px solid #C4C7CC;color:#EDEBE4;padding:9px 16px;font:700 17px/1 var(--body);cursor:pointer;border-radius:0}
+.vbar button:hover{border-color:#fff}.vbar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0D0D0D}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--accent);color:#0D0D0D;padding:10px 18px;font-weight:700;z-index:45;max-width:90%}.toast[hidden]{display:none}
+@media (max-width:900px){.vbar{padding:12px 14px}.vbar .vr{flex:1 0 100%}}
+.note{margin-top:14px}.note h2{font:400 26px/1.1 var(--disp);margin-bottom:10px}
+.note textarea{width:100%;min-height:130px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:19px;line-height:1.5;padding:12px 14px;border-radius:0;resize:vertical}
+.note small{display:block;color:var(--muted);font-size:15px;margin-top:6px}
+.an{background:var(--surface);border-left:6px solid var(--accent);padding:16px 20px;margin:0 0 12px}.an .anh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:17px}.an .anh span{color:var(--muted)}
+.an p{margin:8px 0 0;font-size:19px;line-height:1.6;white-space:pre-wrap;max-width:68ch;text-wrap:pretty}.an .ana{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ah{font:400 28px/1.1 var(--disp);margin:30px 0 12px;padding-bottom:8px;border-bottom:3px double var(--ink)}.ah:first-child{margin-top:0}.ah small{font-size:17px;color:var(--muted);margin-left:8px}
+.ae{color:var(--muted);font-size:18px;margin:0 0 12px}
+.fld input[type=time]{max-width:160px}.fld textarea[readonly]{min-height:90px;font-size:13px}
+</style>
+<!-- ============ AJUSTES ============ -->
+<style>
+.ov{position:fixed;inset:0;background:rgba(6,12,28,.55);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.ov.on{display:flex}.sheet{background:var(--surface);width:min(520px,100%);max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px 24px;box-shadow:var(--shadow)}
+@media (min-width:600px){.ov{align-items:center;padding:16px}.sheet{border-radius:22px}}
+.sheet h2{font:400 30px/1 var(--disp);margin-bottom:14px}.fld{display:grid;gap:5px;margin-bottom:14px}.fld label{font-weight:600;font-size:14px}.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);min-height:42px;width:100%}.fld textarea{min-height:76px;font-size:12px;word-break:break-all}
+.fld small{color:var(--muted);font-size:13px}.srow{display:flex;gap:8px;flex-wrap:wrap}.sheet hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+</style>
+<div class="vbar" id="vbar" hidden role="toolbar" aria-label="Ações do versículo"><span class="vr" id="vb-ref"></span><button data-act="vfav" id="vb-fav" aria-pressed="false">☆ Favoritar</button><button data-act="vul" id="vb-ul" aria-pressed="false">Sublinhar</button><button data-act="vshare">Compartilhar</button><button data-act="vclose" aria-label="Fechar">✕</button></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="sheet">
+    <h2 id="sh-t">Ajustes</h2>
+    <p class="fld" style="margin:-4px 0 14px"><small id="sync-m">Sincronização: verificando…</small></p>
+    <div class="fld"><label for="f-start">Data de início</label><input type="date" id="f-start"><small>O Dia 1 cai nesta data. Mude para hoje se quiser começar já.</small></div>
+    <div class="fld"><label for="f-pace">Ritmo</label><select id="f-pace"><option value="7">7 dias por semana (1 ano)</option><option value="6">6 dias, domingo livre</option><option value="5">5 dias, segunda a sexta</option></select></div>
+    <hr>
+    <div class="fld"><label for="f-rt">Lembrete diário</label><input type="time" id="f-rt" value="07:00"><small>Gera um arquivo para o seu calendário, com um aviso por dia no horário escolhido, a partir de hoje, na ordem do seu plano.</small>
+      <div class="srow"><button class="btn sm" data-act="ics">Gerar lembretes (.ics)</button><button class="btn sm" data-act="icscopy" id="b-icsc" hidden>Copiar</button></div><textarea id="f-ics" hidden readonly aria-label="Conteúdo do arquivo de lembretes"></textarea><small id="ics-msg" aria-live="polite"></small></div>
+    <hr>
+    <div class="fld"><label for="f-bk">Backup do progresso e das anotações</label><textarea id="f-bk" placeholder="Gere o código para levar seu progresso a outro aparelho, ou cole um código aqui para restaurar."></textarea>
+      <div class="srow"><button class="btn sm" data-act="export">Gerar código</button><button class="btn sm" data-act="copy">Copiar</button><button class="btn sm" data-act="import">Restaurar</button></div><small id="bk-msg" aria-live="polite"></small></div>
+    <div class="srow" style="justify-content:space-between;margin-top:6px"><button class="btn sm" data-act="reset" id="b-reset">Zerar progresso</button><button class="btn primary sm" data-act="close">Concluir</button></div>
+  </div>
+</div>
+
+<script type="application/json" id="data">{"B":[["Gn","Gênesis",50],["Êx","Êxodo",40],["Lv","Levítico",27],["Nm","Números",36],["Dt","Deuteronômio",34],["Js","Josué",24],["Jz","Juízes",21],["Rt","Rute",4],["1Sm","1 Samuel",31],["2Sm","2 Samuel",24],["1Rs","1 Reis",22],["2Rs","2 Reis",25],["1Cr","1 Crônicas",29],["2Cr","2 Crônicas",36],["Ed","Esdras",10],["Ne","Neemias",13],["Et","Ester",10],["Jó","Jó",42],["Sl","Salmos",150],["Pv","Provérbios",31],["Ec","Eclesiastes",12],["Ct","Cantares",8],["Is","Isaías",66],["Jr","Jeremias",52],["Lm","Lamentações",5],["Ez","Ezequiel",48],["Dn","Daniel",12],["Os","Oseias",14],["Jl","Joel",3],["Am","Amós",9],["Ob","Obadias",1],["Jn","Jonas",4],["Mq","Miqueias",7],["Na","Naum",3],["Hc","Habacuque",3],["Sf","Sofonias",3],["Ag","Ageu",2],["Zc","Zacarias",14],["Ml","Malaquias",4],["Mt","Mateus",28],["Mc","Marcos",16],["Lc","Lucas",24],["Jo","João",21],["At","Atos",28],["Rm","Romanos",16],["1Co","1 Coríntios",16],["2Co","2 Coríntios",13],["Gl","Gálatas",6],["Ef","Efésios",6],["Fp","Filipenses",4],["Cl","Colossenses",4],["1Ts","1 Tessalonicenses",5],["2Ts","2 Tessalonicenses",3],["1Tm","1 Timóteo",6],["2Tm","2 Timóteo",4],["Tt","Tito",3],["Fm","Filemom",1],["Hb","Hebreus",13],["Tg","Tiago",5],["1Pe","1 Pedro",5],["2Pe","2 Pedro",3],["1Jo","1 João",5],["2Jo","2 João",1],["3Jo","3 João",1],["Jd","Judas",1],["Ap","Apocalipse",22]],"E":[["Origens",150,"Criação, queda e o livro de Jó: as perguntas de fundo antes de Israel existir."],["Patriarcas",38,"Deus chama uma família e promete bênção a todas as nações."],["Êxodo e deserto",18,"Libertação do Egito, aliança no Sinai e quarenta anos a caminho."],["Terra prometida",85,"Conquista de Canaã e o período caótico dos juízes."],["Reino unido",275,"Saul, Davi e Salomão: o auge político e a era dos salmos e da sabedoria."],["Reino dividido",335,"Israel e Judá se separam; profetas falam até o colapso de ambos."],["Exílio",205,"Jerusalém cai e o povo vive na Babilônia, com lamento e esperança."],["Retorno",175,"Volta a Jerusalém, templo e muros reconstruídos, fecho do Antigo Testamento."],["Jesus",5,"Nascimento, ministério, cruz e ressurreição, nos quatro Evangelhos."],["Igreja",225,"A mensagem se espalha, e as cartas orientam as primeiras comunidades."]],"P":[{"e":0,"t":"No princípio","per":"Antes dos patriarcas (datas desconhecidas)","res":"Criação, queda, dilúvio e Babel: o cenário de toda a história que vem depois.","ctx":"Gênesis 1–11 responde perguntas de origem: quem é Deus, quem somos nós e por que o mundo está quebrado. O texto dialoga com histórias de criação e dilúvio do antigo Oriente Médio, mas apresenta um só Deus, soberano e bom.","obs":["A repetição de que Deus viu que era bom, no capítulo 1","A promessa de Gênesis 3:15, que atravessa o resto da Bíblia"],"q":"O que a criação diz sobre quem Deus é e sobre o valor de cada pessoa?","a":1,"b":4},{"e":0,"t":"Jó: sofrimento e sabedoria","per":"Época patriarcal (data incerta)","res":"Um homem justo perde tudo, debate com os amigos e ouve Deus responder.","ctx":"O livro não tem datação segura. Os costumes retratados, como riqueza em rebanhos e o pai de família como sacerdote, combinam com a era patriarcal, por isso os planos cronológicos o colocam aqui. É quase todo poesia: diálogos entre Jó e três amigos, depois Eliú e, por fim, o próprio Deus.","obs":["Os amigos dizem coisas certas sobre Deus, aplicadas ao lugar errado","Deus não explica o porquê; ele se apresenta (capítulos 38–41)"],"q":"O que muda quando a resposta de Deus ao sofrimento é presença, e não explicação?","a":5,"b":17},{"e":1,"t":"Abraão e a promessa","per":"c. 2100–1900 a.C.","res":"Deus chama um homem sem filhos e promete nação, terra e bênção para o mundo.","ctx":"Abraão deixa a Mesopotâmia e vive como nômade em Canaã. As alianças dos capítulos 12, 15 e 17 são o eixo: o que Deus promete e como Abraão, Sara, Hagar e Ló respondem.","obs":["Fé e fracasso convivem: Egito, Hagar, Gerar","Gênesis 22 como ponto alto da história"],"q":"Em que ponto você está esperando uma promessa que parece lenta?","a":18,"b":22},{"e":1,"t":"Isaque e Jacó","per":"c. 1900–1800 a.C.","res":"A promessa passa adiante por uma família cheia de rivalidades, e Deus segue fiel.","ctx":"Isaque aparece pouco; Jacó domina a narrativa. Seus enganos, com Esaú e depois com Labão, têm consequências. A luta em Peniel muda seu nome para Israel, que vira o nome do povo.","obs":["Como a família repete padrões de favoritismo","Betel (cap. 28) e Peniel (cap. 32) como viradas"],"q":"Onde Deus trabalhou com você apesar dos seus atalhos?","a":23,"b":27},{"e":1,"t":"José no Egito","per":"c. 1750–1650 a.C.","res":"Vendido pelos irmãos, José chega ao poder no Egito e salva a família da fome.","ctx":"A história desce ao Egito, cenário dos próximos séculos. Gênesis termina com Israel instalado em Gósen e com a promessa de que Deus os levará de volta.","obs":["O reencontro e o perdão entre irmãos (caps. 45 e 50)","Como Deus age sem aparecer diretamente na trama"],"q":"Quem você precisa perdoar ou enxergar de outro modo, à luz de Gênesis 50?","a":28,"b":32},{"e":2,"t":"O Êxodo","per":"c. 1446 a.C. (data tradicional; alguns propõem c. 1260 a.C.)","res":"Deus ouve o clamor dos escravos, chama Moisés, envia as pragas e abre o mar.","ctx":"Israel cresce no Egito e é oprimido. Moisés recebe o chamado na sarça (cap. 3), Faraó resiste e a Páscoa (cap. 12) se torna o evento de memória central do povo.","obs":["O nome de Deus revelado em Êxodo 3","A libertação como iniciativa de Deus, antes de qualquer lei"],"q":"O que Deus libertou em você antes de pedir algo em troca?","a":33,"b":38},{"e":2,"t":"A aliança no Sinai","per":"c. 1446 a.C.","res":"Os Dez Mandamentos, as leis da aliança, o bezerro de ouro e a construção do tabernáculo.","ctx":"Em três meses Israel chega ao Sinai. A aliança segue o formato dos tratados da época: Deus lembra o que fez, diz o que espera e promete presença. O tabernáculo é a tenda onde Deus habita no meio do povo.","obs":["A graça vem antes da lei (Êxodo 19:4)","A intercessão de Moisés depois do bezerro"],"q":"O que a presença de Deus no meio do povo muda na sua rotina?","a":39,"b":46},{"e":2,"t":"Levítico: santidade e sacrifícios","per":"c. 1446 a.C. (cerca de um mês no Sinai)","res":"Como um povo pecador vive perto de um Deus santo: sacrifícios, sacerdócio e vida comum.","ctx":"Levítico é manual de culto e de vida. Sacrifícios, pureza e festas ensinam que o pecado tem custo e que Deus provê o caminho. O Dia da Expiação (cap. 16) e o amor ao próximo (cap. 19) estão aqui. Ler com Hebreus em mente ajuda a ver como o Novo Testamento usa essas imagens.","obs":["O refrão “sede santos”","O sangue como cobertura e como vida"],"q":"O que “santo” significa na sua rotina de trabalho e de família?","a":47,"b":56},{"e":2,"t":"Números: quarenta anos no deserto","per":"c. 1445–1406 a.C.","res":"Recenseamento, rebeldia, espias e uma geração que não entra na terra.","ctx":"O livro alterna censos e queixas. A recusa de entrar em Canaã (cap. 14) rende quarenta anos de deserto. O Salmo 90, atribuído a Moisés, entra aqui; o Salmo 91 o acompanha por afinidade de tema.","obs":["A diferença entre Josué e Calebe e os outros dez espias","Balaão e a bênção que Deus não deixa mudar"],"q":"Em que situação você está tentado a voltar atrás por medo?","a":57,"b":72},{"e":2,"t":"Deuteronômio: últimos discursos de Moisés","per":"c. 1406 a.C.","res":"Moisés relembra a lei à nova geração, às margens do Jordão.","ctx":"O livro tem forma de tratado: história recordada, mandamentos, bênçãos e maldições, renovação da aliança. O “Ouve, Israel” do capítulo 6 resume a fé do povo.","obs":["O verbo “lembrar” repetido","A escolha entre vida e morte (cap. 30)"],"q":"O que você precisa lembrar para não repetir os mesmos erros?","a":73,"b":83},{"e":3,"t":"Josué e a conquista","per":"c. 1406–1375 a.C.","res":"Israel atravessa o Jordão, toma Jericó e distribui a terra.","ctx":"A conquista é descrita em campanhas rápidas, no centro, no sul e no norte, e depois em listas de territórios. As passagens de destruição total são difíceis: leia dentro do contexto de Canaã e do juízo, e note que o próprio livro admite que nem tudo foi conquistado.","obs":["Raabe e a fé de quem era de fora","O desafio final de Josué em 24:15"],"q":"A quem você serve, de fato, nesta fase da vida?","a":84,"b":91},{"e":3,"t":"Juízes e Rute","per":"c. 1375–1050 a.C.","res":"Um ciclo de infidelidade e livramento, e uma história de lealdade silenciosa em meio ao caos.","ctx":"Sem rei central, cada tribo faz o que lhe parece certo. Os juízes são líderes locais, de Débora a Sansão. Rute se passa nesse mesmo período e mostra o outro lado: uma moabita que se torna antepassada de Davi e de Jesus.","obs":["O ciclo pecado, opressão, clamor, juiz","O contraste entre o fim de Juízes e Rute"],"q":"Onde a lealdade comum de Rute e Boaz aparece na sua vida?","a":92,"b":99},{"e":4,"t":"Samuel e Saul","per":"c. 1100–1010 a.C.","res":"Do nascimento de Samuel ao pedido por um rei e ao primeiro reinado.","ctx":"Samuel é o último juiz e o primeiro profeta de uma nova era. O povo quer um rei como o das outras nações; Saul começa bem e falha por desobediência (caps. 13 e 15).","obs":["O cântico de Ana (cap. 2)","A pergunta de fundo: quem é o verdadeiro rei?"],"q":"O que você pede a Deus só para ser “normal” como os outros?","a":100,"b":104},{"e":4,"t":"Davi, o fugitivo","per":"c. 1020–1010 a.C.","res":"Ungido, vencedor de Golias e perseguido por Saul; muitos salmos nascem dessa fuga.","ctx":"Os títulos de vários salmos ligam o poema a episódios desta época (34, 52, 54, 56, 57, 59, 63, 142). Ler a história e o salmo no mesmo dia mostra como Davi orava sob pressão.","obs":["Davi poupa a vida de Saul duas vezes","A honestidade das orações"],"q":"Que oração sincera você tem evitado fazer?","a":105,"b":112},{"e":4,"t":"Davi, rei de Israel","per":"c. 1010–990 a.C.","res":"De Hebrom a Jerusalém: unificação, a arca e a aliança davídica.","ctx":"Crônicas, escrito depois do exílio, conta a mesma história por outro ângulo; as genealogias dos capítulos 1–9 refazem a identidade do povo e são só listas de nomes, então leia sem pressa ou em voz alta. A aliança de 2 Samuel 7 promete casa e trono eternos, base da esperança messiânica.","obs":["A promessa de 2 Samuel 7 e os Salmos 2 e 110","A arca entrando em Jerusalém e o Salmo 24"],"q":"O que significa, para você, que Deus constrói a “casa” e não o contrário?","a":113,"b":126},{"e":4,"t":"Pecado e consequências","per":"c. 990–970 a.C.","res":"Davi e Bate-Seba, a família em ruínas e a revolta de Absalão.","ctx":"O pecado de Davi (cap. 11) é seguido de arrependimento, nos Salmos 51 e 32, e de dor dentro da casa: a violência contra Tamar, a morte de Amnom, Absalão e a fuga de Jerusalém. Os Salmos 3, 4, 5, 55, 61 e 62 combinam com essa fuga.","obs":["O papel do profeta Natã","A diferença entre perdão e consequência"],"q":"Como você reage quando é confrontado por um erro?","a":127,"b":134},{"e":4,"t":"O fim do reinado de Davi","per":"c. 970 a.C.","res":"Cânticos e últimas palavras, o censo e os preparativos para o templo.","ctx":"2 Samuel termina com apêndices (21–24) em ordem temática, não cronológica. Em Crônicas, Davi reúne materiais, organiza levitas e cantores e entrega a Salomão o projeto do templo (caps. 28–29). O Salmo 18 e 2 Samuel 22 são o mesmo poema.","obs":["A gratidão em 1 Crônicas 29","Como o louvor organiza a vida do povo"],"q":"O que você quer deixar preparado para quem vem depois?","a":135,"b":143},{"e":4,"t":"Salomão: sabedoria e cantares","per":"c. 970–950 a.C.","res":"Salomão assume o trono e pede sabedoria; Provérbios e Cantares nascem dessa época.","ctx":"A tradição atribui a Salomão boa parte de Provérbios e Cantares. Provérbios são máximas sobre como a vida costuma funcionar, e não promessas absolutas. Cantares celebra o amor entre homem e mulher.","obs":["O temor do Senhor como começo da sabedoria","Como ler um provérbio: tendência, não garantia"],"q":"Em que área você mais precisa de sabedoria hoje?","a":144,"b":155},{"e":4,"t":"O templo e o declínio de Salomão","per":"c. 960–931 a.C.","res":"A construção do templo, a oração de dedicação e o coração que se desvia.","ctx":"O templo (1 Reis 6–8) leva sete anos e vira o centro do culto. Eclesiastes, de “o pregador”, reflete sobre o sentido da vida debaixo do sol; muitos o leem como a voz de alguém maduro. 1 Reis 11 mostra o preço de alianças que levam a outros deuses.","obs":["A oração de dedicação (1 Reis 8)","A palavra “vaidade” em Eclesiastes"],"q":"O que você busca “debaixo do sol” que só Deus preenche?","a":156,"b":163},{"e":5,"t":"O reino se divide","per":"931–875 a.C. (aprox.)","res":"Roboão ouve os conselheiros errados; Israel e Judá se separam.","ctx":"Dez tribos formam o reino do norte, Israel, com Jeroboão. Judá, com Jerusalém e a linhagem de Davi, fica ao sul. Jeroboão cria santuários com bezerros para evitar a peregrinação a Jerusalém, e “o pecado de Jeroboão” vira refrão em Reis.","obs":["Como Reis avalia cada rei","A diferença de foco entre Reis e Crônicas"],"q":"Quem são suas vozes de conselho, e por quê?","a":164,"b":166},{"e":5,"t":"Elias e Acabe","per":"c. 874–853 a.C.","res":"Profeta contra rei e rainha, o confronto no Carmelo e o silêncio de Horebe.","ctx":"Acabe e Jezabel promovem Baal. Elias anuncia seca, enfrenta 450 profetas de Baal e depois foge, esgotado. Em Judá, Josafá faz reformas e enfrenta uma coalizão inimiga (2 Crônicas 20); muitos associam a esse livramento os Salmos 46 a 48 e 83.","obs":["Deus fala em voz mansa e delicada (1 Reis 19)","Naboté e o abuso de poder"],"q":"Quando você se sentiu esgotado, e como Deus cuidou de você?","a":167,"b":170},{"e":5,"t":"Eliseu e as dinastias","per":"c. 853–790 a.C.","res":"Milagres de Eliseu, a revolta de Jeú, Atalia e o jovem rei Joás.","ctx":"Eliseu herda o manto de Elias e atua entre os reis de Israel. Jeú extermina a casa de Acabe; em Judá, Atalia toma o trono e Joás sobrevive escondido no templo. Joel, de datação debatida, é posto aqui por muitos planos e fala do “dia do Senhor”.","obs":["Naamã e a cura simples (2 Reis 5)","Joel 2 e o arrependimento verdadeiro"],"q":"Que obediência simples você tem desprezado?","a":171,"b":177},{"e":5,"t":"Jonas, Amós e Oseias","per":"c. 790–740 a.C.","res":"Profetas do reino do norte em tempos de prosperidade e injustiça.","ctx":"Sob Jeroboão II, Israel vive riqueza ao lado de pobreza extrema. Jonas é enviado a Nínive, capital assíria. Amós denuncia a injustiça social. Oseias usa o próprio casamento para mostrar o amor fiel de Deus a um povo infiel.","obs":["A compaixão de Deus por Nínive (Jonas 4)","A justiça como parte da adoração (Amós 5)"],"q":"Quem é o seu “Nínive”, aquele que você preferiria que Deus ignorasse?","a":178,"b":182},{"e":5,"t":"Isaías, Miqueias e a queda de Samaria","per":"c. 740–722 a.C.","res":"A visão de Isaías no templo, o sinal de Emanuel e o fim do reino do norte.","ctx":"A Assíria cresce. Isaías vê o Senhor no ano em que Uzias morre (cap. 6) e fala a Acaz sobre Emanuel (cap. 7). Em 722 a.C. Samaria cai (2 Reis 17). Miqueias, contemporâneo, anuncia juízo e esperança, inclusive sobre Belém.","obs":["O chamado de Isaías (cap. 6)","A promessa de um rei nos capítulos 9 e 11"],"q":"Que “eis-me aqui” você pode dizer hoje?","a":183,"b":187},{"e":5,"t":"Ezequias: reforma e livramento","per":"c. 715–686 a.C.","res":"Reforma do culto, Páscoa nacional, cerco assírio e uma safra de salmos.","ctx":"Ezequias reabre o templo, celebra uma Páscoa nacional (2 Crônicas 30) e confia em Deus no cerco de Senaqueribe, em 701 a.C. Muitos salmos de Asafe e de Corá, as canções de subida e o Halel (111–118) são colocados aqui por afinidade, sem certeza histórica. Provérbios 25–31 foram copiados pelos homens de Ezequias.","obs":["A oração de Ezequias diante da carta de ameaça (Isaías 37)","Os salmos de subida como cantos de peregrinação"],"q":"O que você faz com uma “carta de ameaça” nas mãos?","a":188,"b":205},{"e":5,"t":"Isaías 40–66: consolação","per":"Mensagem para um povo exilado","res":"Consolo, o servo sofredor e a promessa de novos céus e nova terra.","ctx":"Os capítulos 40–66 falam a um povo abatido, como o do exílio; muitos estudiosos os atribuem a época posterior, enquanto a tradição os mantém com Isaías. Seja qual for a leitura, falam à dor do exílio. O “servo do Senhor” (cap. 53) é lido pelos cristãos como retrato de Jesus.","obs":["“Consolai o meu povo” (cap. 40)","A grandeza de Deus diante dos ídolos"],"q":"Que consolo de Deus você tem lido depressa demais?","a":206,"b":211},{"e":5,"t":"Manassés, Josias e o chamado de Jeremias","per":"c. 686–609 a.C.","res":"O pior rei, o melhor reformador e o jovem profeta que começa a falar.","ctx":"Manassés enche Jerusalém de idolatria e depois se arrepende (2 Crônicas 33). Josias encontra o livro da lei no templo (2 Reis 22) e lidera a maior reforma. Naum, Sofonias e Jeremias profetizam nesse período; Jeremias 1–20 traz o sermão do templo e as primeiras confissões do profeta.","obs":["A reação de Josias ao ouvir a lei","A franqueza de Jeremias com Deus"],"q":"Que “livro esquecido” precisa voltar ao centro da sua casa?","a":212,"b":220},{"e":5,"t":"O fim de Judá","per":"609–586 a.C.","res":"A Babilônia sobe; Jeremias avisa, é rejeitado e Judá cai.","ctx":"Jeoaquim, Joaquim e Zedequias reinam sob pressão babilônica. Habacuque pergunta até quando e termina em confiança. Jeremias anuncia setenta anos de exílio (caps. 25 e 29) e promete uma nova aliança (cap. 31).","obs":["A carta aos exilados (Jeremias 29)","A nova aliança (Jeremias 31)"],"q":"Como buscar a paz da cidade onde você mora?","a":221,"b":231},{"e":6,"t":"A queda de Jerusalém","per":"586 a.C.","res":"Cerco, destruição do templo e lamentações.","ctx":"Nabucodonosor destrói Jerusalém e o templo e leva o povo cativo. Lamentações dá voz ao luto em poemas acrósticos. Os Salmos 74, 79 e 89 choram a cidade e a promessa feita a Davi. Obadias fala contra Edom, que se alegrou com a queda.","obs":["Esperança no meio da dor (Lamentações 3)","A pergunta do Salmo 89: e a promessa a Davi?"],"q":"Como você pode lamentar diante de Deus sem fingir?","a":232,"b":234},{"e":6,"t":"Ezequiel e Daniel no exílio","per":"c. 605–570 a.C.","res":"Visões do trono de Deus na Babilônia, juízo sobre Jerusalém e fidelidade num império estrangeiro.","ctx":"Daniel é levado jovem, em 605 a.C., e serve na corte. Ezequiel, sacerdote, é exilado em 597. Ezequiel 1–24 anuncia a queda de Jerusalém; Daniel 1–4 mostra os companheiros vivendo fiéis. O Salmo 137 traduz a dor do exílio.","obs":["A presença de Deus não está presa ao templo (Ezequiel 1 e 10)","Daniel 3 e o “e se não”"],"q":"Que “fornalha” você enfrenta sem abrir mão da fidelidade?","a":235,"b":243},{"e":6,"t":"Esperança no exílio","per":"c. 570–536 a.C.","res":"Juízo sobre as nações, o vale de ossos, o novo templo e as visões de Daniel.","ctx":"Depois da queda, Ezequiel passa à restauração: o bom pastor (cap. 34), os ossos secos (cap. 37) e um novo templo (40–48). Daniel narra a queda da Babilônia (cap. 5), o covil dos leões (cap. 6) e visões apocalípticas (7–12).","obs":["O coração novo em Ezequiel 36","A soberania de Deus sobre os reinos em Daniel"],"q":"Onde você precisa que Deus traga vida a algo que parece seco?","a":244,"b":253},{"e":7,"t":"O retorno e o novo templo","per":"538–516 a.C.","res":"Ciro libera os judeus; a reconstrução do templo com Ageu e Zacarias.","ctx":"Em 538 a.C. Ciro, rei da Pérsia, permite a volta. A obra para diante de oposição, e Ageu e Zacarias animam o povo a retomá-la. O templo é concluído em 516 a.C. Os Salmos 107 e 126 celebram o retorno.","obs":["As visões de Zacarias","“Não por força nem por poder” (Zacarias 4)"],"q":"O que você deixou parado por medo de oposição?","a":254,"b":258},{"e":7,"t":"Ester","per":"c. 483–473 a.C.","res":"Uma jovem judia na corte persa e um plano de extermínio.","ctx":"A história acontece entre Esdras 6 e 7, na Pérsia. O livro não menciona o nome de Deus, mas mostra uma providência constante. A festa de Purim nasce daqui.","obs":["“Para um tempo como este” (4:14)","A reviravolta do capítulo 6"],"q":"Que posição você ocupa que pode servir a um propósito maior?","a":259,"b":260},{"e":7,"t":"Esdras e Neemias: reconstruir","per":"458–445 a.C.","res":"Esdras ensina a lei; Neemias reergue os muros em 52 dias.","ctx":"Esdras chega em 458 a.C. com a missão de ensinar a lei. Neemias, copeiro do rei, ouve que os muros seguem em ruínas, ora, pede licença e lidera a obra apesar da oposição (Neemias 1–7).","obs":["A oração de Neemias (cap. 1)","A mistura de oração e ação"],"q":"Que ruína você pode começar a reconstruir, uma pedra por vez?","a":261,"b":264},{"e":7,"t":"A lei, a dedicação e o último profeta","per":"445–400 a.C.","res":"Leitura pública da lei, renovação da aliança e o fecho do Antigo Testamento.","ctx":"Em Neemias 8 o povo ouve a lei por horas, chora e celebra. Os Salmos 1 e 119 louvam a Palavra e os 146 a 150 fecham o Saltério em louvor. Malaquias, último profeta do Antigo Testamento, anuncia a vinda de um mensageiro; seguem cerca de 400 anos sem profetas.","obs":["O Salmo 119, organizado nas 22 letras hebraicas","As promessas de Malaquias 3 e 4"],"q":"O que desperta em você fome pela Palavra?","a":265,"b":271},{"e":8,"t":"O nascimento de Jesus","per":"c. 6–4 a.C.","res":"Anunciação, Belém, os magos e o prólogo de João.","ctx":"Lucas e Mateus contam o nascimento por ângulos diferentes: Maria e os pastores em Lucas, José e os magos em Mateus. João começa antes do tempo: o Verbo que se fez carne. A ordem dos Evangelhos aqui é aproximada, capítulo a capítulo.","obs":["O cântico de Maria (Lucas 1)","“No princípio era o Verbo” (João 1)"],"q":"O que significa que Deus veio morar entre nós?","a":272,"b":274},{"e":8,"t":"O início do ministério","per":"c. 26–28 d.C.","res":"Batismo, tentação, primeiros discípulos, Nicodemos e a mulher samaritana.","ctx":"João Batista prepara o caminho; Jesus é batizado, enfrenta o deserto e começa a anunciar o reino. Nos três primeiros Evangelhos o foco é a Galileia; em João há viagens a Jerusalém e conversas longas.","obs":["Os dois nascimentos em João 3","A samaritana: Jesus atravessa barreiras"],"q":"Que barreira você hesita em cruzar por causa de Jesus?","a":275,"b":279},{"e":8,"t":"O Sermão do Monte e os milagres","per":"c. 28 d.C.","res":"Bem-aventuranças, Pai-nosso, curas e parábolas do reino.","ctx":"Mateus 5–7 reúne o ensino mais conhecido de Jesus. Depois vêm curas, a escolha dos doze e as parábolas (Mateus 13, Marcos 4). O reino de Deus é tema constante: já chegou em Jesus e ainda será pleno.","obs":["Como Jesus aprofunda a lei (Mateus 5)","O semeador e os tipos de solo"],"q":"Que parte do Sermão do Monte mais desafia a sua rotina?","a":280,"b":287},{"e":8,"t":"Pelas aldeias da Galileia","per":"c. 29 d.C.","res":"Multiplicação dos pães, caminhada sobre o mar, confissão de Pedro e transfiguração.","ctx":"O tom muda: a multidão quer um rei, Jesus fala do pão da vida (João 6) e muitos se afastam. Pedro confessa que Jesus é o Cristo (Mateus 16) e Jesus começa a falar de sofrimento e cruz.","obs":["A pergunta “e vós, quem dizeis que eu sou?”","A transfiguração"],"q":"Como você responderia hoje à pergunta de Jesus?","a":288,"b":293},{"e":8,"t":"Rumo a Jerusalém","per":"c. 29–30 d.C.","res":"O bom samaritano, o filho pródigo, Lázaro e o caminho da cruz.","ctx":"Lucas 9–19 forma a viagem a Jerusalém; João traz as festas e os “Eu sou”. A ressurreição de Lázaro (João 11) leva os líderes a decidir matar Jesus.","obs":["As três parábolas de Lucas 15","“Eu sou a ressurreição e a vida”"],"q":"Qual personagem da parábola dos dois filhos descreve você hoje?","a":294,"b":302},{"e":8,"t":"A última semana","per":"c. 30 d.C. (Páscoa)","res":"Entrada em Jerusalém, ensino no templo, Última Ceia e discurso de despedida.","ctx":"Os Evangelhos dedicam muito espaço a esses dias. Jesus entra em Jerusalém, confronta os líderes, ensina sobre o fim (Mateus 24–25), lava os pés dos discípulos e fala por horas (João 13–17), terminando na oração sacerdotal.","obs":["O lava-pés e o mandamento novo","A promessa do Espírito (João 14–16)"],"q":"O que significa servir como Jesus serviu?","a":303,"b":312},{"e":8,"t":"Cruz e ressurreição","per":"c. 30 d.C.","res":"Traição, julgamento, crucificação, túmulo vazio e aparições.","ctx":"Os quatro relatos se completam: Jesus é preso, julgado por Pilatos, crucificado e sepultado. No domingo as mulheres encontram o túmulo vazio; seguem as aparições, a caminhada a Emaús e a restauração de Pedro (João 21).","obs":["As palavras de Jesus na cruz em cada Evangelho","A restauração de Pedro"],"q":"O que a ressurreição muda no modo como você enfrenta o que teme?","a":313,"b":317},{"e":9,"t":"O nascimento da igreja","per":"c. 30–48 d.C.","res":"Pentecostes, a igreja em Jerusalém, Estêvão, a conversão de Saulo e a abertura aos gentios; a carta de Tiago.","ctx":"Atos mostra a mensagem saindo de Jerusalém para a Judeia, Samaria e as nações. Tiago, provavelmente irmão de Jesus, escreve uma carta prática a cristãos judeus dispersos, possivelmente um dos primeiros escritos do Novo Testamento.","obs":["Atos 2 e a vida em comunidade","A conversão de Saulo (cap. 9)"],"q":"Como a sua fé aparece nas ações do dia a dia?","a":318,"b":323},{"e":9,"t":"Primeira viagem e Gálatas","per":"c. 46–49 d.C.","res":"Paulo e Barnabé levam o evangelho à Galácia; a carta defende a salvação pela graça.","ctx":"Em Atos 13–14 sinagogas e gentios respondem. Gálatas foi escrita diante da pressão para impor a circuncisão aos gentios; o concílio de Jerusalém (Atos 15) decide que eles não precisam se tornar judeus.","obs":["A liberdade em Cristo (Gálatas 5)","O fruto do Espírito"],"q":"Onde você ainda tenta merecer o que já foi dado?","a":324,"b":326},{"e":9,"t":"Segunda viagem: Filipos, Atenas e Corinto","per":"c. 49–52 d.C.","res":"A fé chega à Europa; Paulo escreve aos tessalonicenses.","ctx":"Paulo passa à Macedônia e à Grécia: prisão em Filipos, o discurso no Areópago, um ano e meio em Corinto. 1 e 2 Tessalonicenses, entre as primeiras cartas, falam de esperança na volta de Cristo.","obs":["Como Paulo adapta a mensagem em Atenas","O encorajamento aos tessalonicenses"],"q":"Quem precisa ouvir de você uma palavra de esperança hoje?","a":327,"b":329},{"e":9,"t":"Terceira viagem: Éfeso, Corinto e Roma","per":"c. 52–57 d.C.","res":"Paulo escreve às igrejas de Corinto e de Roma.","ctx":"Em Éfeso Paulo fica quase três anos. As cartas aos coríntios tratam de divisões, ética, ceia, dons, ressurreição e ministério. Romanos, escrita de Corinto, é a exposição mais completa do evangelho: pecado, justificação pela fé, vida no Espírito, Israel e vida prática.","obs":["1 Coríntios 13 no meio de tantos conflitos","Romanos 8"],"q":"Que “nenhuma condenação” você precisa ouvir de novo?","a":330,"b":343},{"e":9,"t":"Preso e a caminho de Roma","per":"c. 57–62 d.C.","res":"Paulo é preso em Jerusalém, apela a César e chega a Roma depois de um naufrágio.","ctx":"A narrativa de Atos acelera: tumulto no templo, prisão, defesas diante de Félix, Festo e Agripa, tempestade e Malta. O livro termina com Paulo pregando em Roma, sem conclusão formal, como convite a continuar a história.","obs":["As três narrações da conversão de Paulo","A calma de Paulo na tempestade"],"q":"Como você age quando seus planos não saem como esperava?","a":344,"b":346},{"e":9,"t":"Cartas da prisão","per":"c. 60–62 d.C.","res":"Efésios, Colossenses, Filemom e Filipenses, escritas com Paulo preso.","ctx":"Efésios mostra a igreja como corpo e a armadura de Deus. Colossenses defende a supremacia de Cristo. Filemom pede acolhida a um escravo fugido. Filipenses fala de alegria, mesmo da prisão.","obs":["O hino de Filipenses 2","A carta de uma página a Filemom"],"q":"Onde você pode encontrar alegria sem depender das circunstâncias?","a":347,"b":350},{"e":9,"t":"Últimas cartas","per":"c. 62–95 d.C.","res":"Cartas pastorais, Pedro, Hebreus, Judas e as cartas de João.","ctx":"1 Timóteo e Tito orientam líderes; 1 Pedro anima cristãos perseguidos; 2 Timóteo é o último escrito de Paulo; 2 Pedro e Judas alertam sobre falsos mestres; Hebreus mostra Jesus como sumo sacerdote superior; as cartas de João falam de amor e verdade. As datas são aproximadas e algumas são debatidas.","obs":["Hebreus 11, a galeria da fé","“Deus é amor” (1 João 4)"],"q":"Quem você está discipulando, ou quem discipula você?","a":351,"b":360},{"e":9,"t":"Apocalipse","per":"c. 95 d.C.","res":"Visões de João sobre Cristo, as igrejas, o juízo e a nova criação.","ctx":"Escrito a sete igrejas da Ásia sob a pressão do Império Romano, usa imagens simbólicas: animais, números, cores. As interpretações variam entre os cristãos, mas o fio é claro: Cristo reina, o mal é vencido e Deus habita com o seu povo (caps. 21–22).","obs":["O Cordeiro no centro (cap. 5)","A última cena: novos céus e nova terra"],"q":"Que esperança do último capítulo muda a sua forma de viver hoje?","a":361,"b":365}],"D":[[0,[[0,1,3]],80,3,[["Gn 1","Criação"],["Gn 3","A queda"]]],[0,[[0,4,6]],80,3,[["Gn 6","Noé e o dilúvio"]]],[0,[[0,7,9]],75,3,[]],[0,[[0,10,11]],64,2,[["Gn 11","Torre de Babel"]]],[1,[[17,1,4]],82,4,[["Jó 1","A prova de Jó"]]],[1,[[17,5,7]],78,3,[]],[1,[[17,8,10]],79,3,[]],[1,[[17,11,13]],73,3,[]],[1,[[17,14,17]],95,4,[]],[1,[[17,18,20]],79,3,[]],[1,[[17,21,23]],81,3,[]],[1,[[17,24,27]],68,4,[]],[1,[[17,28,30]],84,3,[]],[1,[[17,31,33]],95,3,[]],[1,[[17,34,36]],86,3,[]],[1,[[17,37,39]],95,3,[["Jó 38","Deus responde"]]],[1,[[17,40,42]],75,3,[["Jó 42","Restauração de Jó"]]],[2,[[0,12,15]],83,4,[["Gn 12","Chamado de Abraão"],["Gn 15","Aliança com Abraão"]]],[2,[[0,16,18]],76,3,[]],[2,[[0,19,20]],56,2,[]],[2,[[0,21,23]],78,3,[["Gn 22","Abraão e Isaque no monte"]]],[2,[[0,24,25]],101,2,[]],[3,[[0,26,27]],81,2,[]],[3,[[0,28,29]],57,2,[["Gn 28","A escada de Jacó"]]],[3,[[0,30,31]],98,2,[]],[3,[[0,32,34]],83,3,[["Gn 32","Jacó luta com Deus"]]],[3,[[0,35,36]],72,2,[]],[4,[[0,37,39]],89,3,[["Gn 37","José é vendido"]]],[4,[[0,40,41]],80,2,[["Gn 41","José governa o Egito"]]],[4,[[0,42,44]],106,3,[]],[4,[[0,45,47]],93,3,[["Gn 45","José se revela"]]],[4,[[0,48,50]],81,3,[["Gn 50","Deus transformou o mal em bem"]]],[5,[[1,1,3]],69,3,[["Êx 3","A sarça ardente"]]],[5,[[1,4,6]],84,3,[]],[5,[[1,7,9]],92,3,[]],[5,[[1,10,12]],90,3,[["Êx 12","A Páscoa"]]],[5,[[1,13,15]],80,3,[["Êx 14","Travessia do mar"]]],[5,[[1,16,18]],79,3,[]],[6,[[1,19,21]],87,3,[["Êx 20","Os Dez Mandamentos"]]],[6,[[1,22,24]],82,3,[]],[6,[[1,25,27]],98,3,[]],[6,[[1,28,29]],89,2,[]],[6,[[1,30,32]],91,3,[["Êx 32","O bezerro de ouro"]]],[6,[[1,33,35]],93,3,[]],[6,[[1,36,38]],98,3,[]],[6,[[1,39,40]],81,2,[["Êx 40","A glória enche o tabernáculo"]]],[7,[[2,1,4]],85,4,[]],[7,[[2,5,7]],87,3,[]],[7,[[2,8,10]],80,3,[]],[7,[[2,11,13]],114,3,[]],[7,[[2,14,15]],90,2,[]],[7,[[2,16,18]],80,3,[["Lv 16","Dia da Expiação"]]],[7,[[2,19,21]],88,3,[["Lv 19","Santidade no cotidiano"]]],[7,[[2,22,23]],77,2,[]],[7,[[2,24,25]],78,2,[]],[7,[[2,26,27]],80,2,[]],[8,[[3,1,2]],88,2,[]],[8,[[3,3,4]],100,2,[]],[8,[[3,5,6]],58,2,[]],[8,[[3,7,7]],89,1,[]],[8,[[3,8,10]],85,3,[]],[8,[[3,11,13]],84,3,[["Nm 13","Os doze espias"]]],[8,[[3,14,15]],86,2,[["Nm 14","A rebeldia e os quarenta anos"]]],[8,[[3,16,18]],95,3,[]],[8,[[3,19,20],[18,90,91]],84,4,[["Sl 90","Ensina-nos a contar os dias"],["Sl 91","Sob a sombra do Altíssimo"]]],[8,[[3,21,22]],76,2,[["Nm 22","Balaão"]]],[8,[[3,23,25]],73,3,[]],[8,[[3,26,27]],88,2,[]],[8,[[3,28,29]],71,2,[]],[8,[[3,30,31]],70,2,[]],[8,[[3,32,33]],98,2,[]],[8,[[3,34,36]],76,3,[]],[9,[[4,1,2]],83,2,[]],[9,[[4,3,4]],78,2,[]],[9,[[4,5,7]],84,3,[["Dt 6","“Ouve, Israel”"]]],[9,[[4,8,11]],103,4,[]],[9,[[4,12,14]],79,3,[]],[9,[[4,15,18]],87,4,[]],[9,[[4,19,22]],94,4,[]],[9,[[4,23,26]],85,4,[]],[9,[[4,27,28]],94,2,[["Dt 28","Bênçãos e maldições"]]],[9,[[4,29,31]],79,3,[["Dt 30","Escolha a vida"]]],[9,[[4,32,34]],93,3,[["Dt 34","A morte de Moisés"]]],[10,[[5,1,5]],98,5,[["Js 1","Josué assume"],["Js 3","Travessia do Jordão"]]],[10,[[5,6,8]],88,3,[["Js 6","A queda de Jericó"]]],[10,[[5,9,11]],93,3,[]],[10,[[5,12,14]],72,3,[]],[10,[[5,15,17]],91,3,[]],[10,[[5,18,19]],79,2,[]],[10,[[5,20,21]],54,2,[]],[10,[[5,22,24]],83,3,[["Js 24","“Escolhei hoje a quem servireis”"]]],[11,[[6,1,3]],90,3,[]],[11,[[6,4,6]],95,3,[["Jz 6","Gideão"]]],[11,[[6,7,8]],60,2,[]],[11,[[6,9,10]],75,2,[]],[11,[[6,11,14]],100,4,[]],[11,[[6,15,18]],95,4,[["Jz 16","Sansão"]]],[11,[[6,19,21]],103,3,[]],[11,[[7,1,4]],85,4,[["Rt 1","Rute e Noemi"],["Rt 4","Boaz e o resgate"]]],[12,[[8,1,3]],85,3,[["1Sm 3","Deus chama Samuel"]]],[12,[[8,4,7]],72,4,[]],[12,[[8,8,10]],76,3,[["1Sm 8","O povo pede um rei"]]],[12,[[8,11,13]],63,3,[]],[12,[[8,14,15]],87,2,[]],[13,[[8,16,17],[18,23,23]],87,3,[["1Sm 16","Davi é ungido"],["1Sm 17","Davi e Golias"],["Sl 23","O Senhor é meu pastor"]]],[13,[[8,18,19],[18,59,59],[18,58,58],[18,11,11]],89,5,[]],[13,[[8,20,21],[18,56,56],[18,34,34]],92,4,[["Sl 34","Provai e vede"]]],[13,[[8,22,22],[18,52,52],[18,57,57],[18,142,142],[8,23,23]],79,5,[]],[13,[[18,54,54],[18,31,31],[8,24,24],[18,63,63],[18,7,7]],81,5,[["Sl 63","Sede de Deus no deserto"]]],[13,[[8,25,25],[18,35,35],[8,26,26]],97,3,[]],[13,[[8,27,27],[18,17,17],[18,27,27],[18,13,13],[18,64,64],[18,140,141]],80,7,[]],[13,[[8,28,31],[12,10,10]],94,5,[]],[14,[[9,1,4]],110,4,[]],[14,[[12,1,2]],109,2,[]],[14,[[12,3,5]],93,3,[]],[14,[[12,6,6]],81,1,[]],[14,[[12,7,8]],80,2,[]],[14,[[12,9,9],[9,5,5]],69,2,[]],[14,[[12,11,12]],87,2,[]],[14,[[18,133,133],[9,6,6],[12,13,15]],86,5,[]],[14,[[12,16,16],[18,24,24],[18,15,15],[18,96,96]],71,4,[["1Cr 16","Salmo de ação de graças"]]],[14,[[18,105,106]],93,2,[]],[14,[[18,68,68],[18,132,132],[9,7,7]],82,3,[["2Sm 7","A aliança com Davi"]]],[14,[[12,17,17],[18,2,2],[18,110,110],[18,101,101],[9,8,8]],72,5,[["Sl 2","O rei ungido"]]],[14,[[9,9,10],[12,18,19],[18,60,60]],80,5,[]],[14,[[18,108,108],[18,20,21],[18,9,10],[18,16,16]],84,6,[]],[15,[[9,11,11],[18,51,51],[9,12,12],[12,20,20]],85,4,[["2Sm 11","Davi e Bate-Seba"],["Sl 51","Oração de arrependimento"]]],[15,[[18,32,32],[9,13,14]],83,3,[["Sl 32","A alegria do perdão"]]],[15,[[9,15,15],[18,3,5],[18,55,55]],88,5,[]],[15,[[18,61,62],[9,16,16],[18,143,143],[18,86,86]],72,5,[]],[15,[[9,17,18],[18,41,41]],75,3,[]],[15,[[18,69,70],[9,19,19]],84,3,[]],[15,[[9,20,20],[18,38,38],[18,6,6],[18,25,25]],80,4,[]],[15,[[18,26,26],[18,28,28],[18,36,36],[18,12,12],[18,14,14],[18,53,53],[18,109,109]],85,7,[]],[16,[[9,21,22]],73,2,[]],[16,[[18,18,18],[9,23,23]],89,2,[]],[16,[[9,24,24],[12,21,21],[18,30,30],[12,22,22]],86,4,[]],[16,[[12,23,23],[18,8,8],[18,19,19],[18,29,29],[12,24,24]],97,5,[["Sl 8","Quão majestoso é o teu nome"],["Sl 19","Os céus declaram"]]],[16,[[12,25,27]],97,3,[]],[16,[[18,33,33],[18,37,37],[18,39,40]],92,4,[]],[16,[[18,22,22],[12,28,29]],82,3,[["Sl 22","“Deus meu, por que me abandonaste?”"],["1Cr 29","A oração de Davi"]]],[16,[[18,65,65],[18,71,71],[18,103,104]],94,4,[["Sl 103","Bendize, ó minha alma"]]],[16,[[18,138,139],[18,144,145]],68,4,[["Sl 139","Tu me conheces"],["Sl 145","Louvor ao Rei"]]],[17,[[10,1,2]],99,2,[]],[17,[[13,1,1],[10,3,4]],79,3,[["1Rs 3","Salomão pede sabedoria"]]],[17,[[18,72,72],[18,127,127],[19,1,2]],80,4,[["Pv 1","O temor do Senhor"]]],[17,[[19,3,5]],85,3,[["Pv 3","Confia de todo o coração"]]],[17,[[19,6,8]],98,3,[]],[17,[[19,9,11]],81,3,[]],[17,[[19,12,14]],88,3,[]],[17,[[19,15,17]],94,3,[]],[17,[[19,18,20]],83,3,[]],[17,[[19,21,23]],95,3,[]],[17,[[19,24,24],[21,1,3]],79,4,[]],[17,[[21,4,8],[18,45,45]],89,6,[["Ct 8","O amor forte como a morte"]]],[18,[[10,5,7]],107,3,[]],[18,[[10,8,8],[13,2,2]],84,2,[["1Rs 8","Dedicação do templo"]]],[18,[[13,3,6]],95,4,[]],[18,[[13,7,7],[10,9,10]],79,3,[["2Cr 7","Se o meu povo se humilhar"]]],[18,[[13,8,9],[20,1,1]],67,3,[]],[18,[[20,2,5]],84,4,[["Ec 3","Há tempo para tudo"]]],[18,[[20,6,9]],76,4,[]],[18,[[20,10,12],[10,11,11]],87,4,[["Ec 12","Conclusão do pregador"]]],[19,[[10,12,14]],98,3,[["1Rs 12","O reino se divide"]]],[19,[[13,10,12],[10,15,15]],92,4,[]],[19,[[13,13,16],[10,16,16]],104,5,[]],[20,[[10,17,19]],91,3,[["1Rs 18","Elias no Carmelo"],["1Rs 19","A voz mansa e delicada"]]],[20,[[10,20,21]],72,2,[]],[20,[[10,22,22],[13,17,18]],106,3,[]],[20,[[13,19,20],[18,46,48],[18,83,83]],100,6,[["2Cr 20","Louvor antes da batalha"],["Sl 46","Deus é o nosso refúgio"]]],[21,[[11,1,3]],70,3,[["2Rs 2","Elias é levado ao céu"]]],[21,[[11,4,5]],71,2,[["2Rs 5","Naamã"]]],[21,[[11,6,8]],82,3,[]],[21,[[13,21,22],[11,9,9]],69,3,[]],[21,[[11,10,11],[13,23,23],[28,1,1]],98,4,[]],[21,[[28,2,3],[11,12,13]],99,4,[]],[21,[[11,14,14],[13,24,25]],84,3,[]],[22,[[31,1,4],[29,1,3]],94,7,[["Jn 1","Jonas foge"],["Jn 3","Nínive se arrepende"]]],[22,[[29,4,8]],85,5,[["Am 5","Corra a justiça como um rio"]]],[22,[[29,9,9],[27,1,5]],88,6,[]],[22,[[27,6,12]],99,7,[["Os 11","O amor de Deus por Israel"]]],[22,[[27,13,14],[11,15,15],[13,26,26]],86,4,[]],[23,[[13,27,27],[22,1,4]],94,5,[]],[23,[[22,5,8]],90,4,[["Is 6","A visão de Isaías"],["Is 7","O sinal de Emanuel"]]],[23,[[22,9,12]],77,4,[["Is 9","Um menino nos nasceu"],["Is 11","O renovo de Jessé"]]],[23,[[13,28,28],[11,16,17],[32,1,1]],104,4,[["2Rs 17","A queda de Samaria"]]],[23,[[32,2,7]],89,6,[["Mq 5","Belém, a cidade do governante"]]],[24,[[13,29,29],[18,92,95]],90,5,[]],[24,[[13,30,30],[18,111,115]],82,6,[["2Cr 30","A grande Páscoa de Ezequias"]]],[24,[[18,116,118],[13,31,31],[18,97,97]],83,5,[]],[24,[[18,98,100],[22,13,15]],86,6,[["Sl 100","Cantai com alegria"]]],[24,[[22,16,21]],83,6,[]],[24,[[22,22,25]],78,4,[]],[24,[[22,26,29]],87,4,[]],[24,[[22,30,33]],86,4,[]],[24,[[22,34,35],[18,120,125],[18,128,131],[18,134,134]],96,13,[["Sl 121","O meu socorro vem do Senhor"],["Sl 130","Do profundo clamo"]]],[24,[[11,18,20]],95,3,[]],[24,[[13,32,32],[22,36,37]],93,3,[]],[24,[[22,38,39],[18,73,73],[18,75,76]],80,5,[["Sl 73","Quase tropecei"]]],[24,[[18,77,78]],92,2,[]],[24,[[18,80,82],[18,42,44]],85,6,[["Sl 42","Como a corça anseia"]]],[24,[[18,49,50],[18,84,85],[18,87,87]],75,5,[]],[24,[[18,88,88],[18,66,67],[19,25,25]],73,4,[]],[24,[[19,26,28]],83,3,[]],[24,[[19,29,31]],91,3,[["Pv 31","A mulher virtuosa"]]],[25,[[22,40,42]],85,3,[["Is 40","“Consolai o meu povo”"]]],[25,[[22,43,45]],81,3,[]],[25,[[22,46,50]],87,5,[]],[25,[[22,51,56]],92,6,[["Is 53","O servo sofredor"],["Is 55","Vinde às águas"]]],[25,[[22,57,61]],89,5,[]],[25,[[22,62,66]],92,5,[["Is 65","Novos céus e nova terra"]]],[26,[[11,21,21],[13,33,33],[11,22,22]],71,3,[["2Rs 22","O livro da lei é achado"]]],[26,[[11,23,23],[13,34,35]],97,3,[]],[26,[[33,1,3],[35,1,2]],80,5,[]],[26,[[35,3,3],[23,1,2]],76,3,[["Jr 1","O chamado de Jeremias"]]],[26,[[23,3,5]],87,3,[]],[26,[[23,6,8]],86,3,[]],[26,[[23,9,12]],91,4,[]],[26,[[23,13,16]],91,4,[]],[26,[[23,17,20]],83,4,[]],[27,[[34,1,3],[11,24,24],[13,36,36]],99,5,[["Hc 3","Ainda assim, me alegrarei"]]],[27,[[23,21,23]],84,3,[]],[27,[[23,24,27]],94,4,[]],[27,[[23,28,30]],73,3,[["Jr 29","Carta aos exilados"]]],[27,[[23,31,32]],84,2,[["Jr 31","A nova aliança"]]],[27,[[23,33,36]],99,4,[]],[27,[[23,37,40]],83,4,[]],[27,[[23,41,44]],83,4,[]],[27,[[23,45,48]],87,4,[]],[27,[[23,49,50]],85,2,[]],[27,[[23,51,52]],98,2,[]],[28,[[11,25,25],[24,1,2]],74,3,[["2Rs 25","A queda de Jerusalém"]]],[28,[[24,3,5]],110,3,[["Lm 3","Grande é a tua fidelidade"]]],[28,[[18,74,74],[18,79,79],[18,89,89],[30,1,1]],109,4,[]],[29,[[26,1,2],[25,1,1]],98,3,[["Ez 1","A visão do trono"]]],[29,[[25,2,6]],85,5,[]],[29,[[25,7,10]],78,4,[]],[29,[[25,11,13]],76,3,[]],[29,[[25,14,16]],94,3,[]],[29,[[25,17,19]],70,3,[]],[29,[[25,20,21]],81,2,[]],[29,[[25,22,24]],107,3,[]],[29,[[26,3,4],[18,137,137],[18,102,102]],104,4,[["Dn 3","A fornalha ardente"],["Sl 137","À beira dos rios da Babilônia"]]],[30,[[25,25,28]],100,4,[]],[30,[[25,29,32]],97,4,[]],[30,[[25,33,35]],79,3,[["Ez 34","O bom pastor"]]],[30,[[25,36,38]],89,3,[["Ez 36","Coração novo"],["Ez 37","O vale de ossos secos"]]],[30,[[25,39,39],[26,5,6]],88,3,[["Dn 6","O covil dos leões"]]],[30,[[25,40,42]],95,3,[]],[30,[[25,43,45]],83,3,[]],[30,[[25,46,48]],82,3,[]],[30,[[26,7,9]],82,3,[["Dn 7","A visão das quatro feras"]]],[30,[[26,10,12]],79,3,[]],[31,[[14,1,3]],94,3,[["Ed 1","O decreto de Ciro"]]],[31,[[18,107,107],[18,126,126],[14,4,4],[36,1,1]],88,4,[]],[31,[[36,2,2],[37,1,5]],92,6,[["Zc 4","Não por força nem por poder"]]],[31,[[37,6,11]],98,6,[]],[31,[[37,12,14],[14,5,6]],83,5,[]],[32,[[16,1,4]],77,4,[["Et 4","Para um tempo como este"]]],[32,[[16,5,10]],90,6,[]],[33,[[14,7,9]],79,3,[]],[33,[[14,10,10],[15,1,2]],75,3,[["Ne 2","Neemias e os muros"]]],[33,[[15,3,5]],74,3,[]],[33,[[15,6,7]],92,2,[]],[34,[[15,8,9]],56,2,[["Ne 8","Leitura pública da lei"]]],[34,[[15,10,11]],75,2,[]],[34,[[15,12,13],[18,1,1]],84,3,[["Sl 1","Os dois caminhos"]]],[34,[[18,119,119]],176,1,[["Sl 119","A Palavra de Deus (o maior salmo)"]]],[34,[[18,135,136],[18,146,146]],57,3,[]],[34,[[18,147,150]],49,4,[["Sl 150","Tudo o que respira louve"]]],[34,[[38,1,4]],55,4,[["Ml 3","O mensageiro da aliança"]]],[35,[[41,1,1]],80,1,[["Lc 1","O cântico de Maria"]]],[35,[[39,1,1],[41,2,2]],77,2,[["Lc 2","O nascimento de Jesus"]]],[35,[[39,2,2],[42,1,1]],74,2,[["Mt 2","Os magos"],["Jo 1","“No princípio era o Verbo”"]]],[36,[[39,3,3],[40,1,1],[41,3,3]],100,3,[]],[36,[[39,4,4],[41,4,4]],69,2,[["Mt 4","A tentação no deserto"]]],[36,[[42,2,3]],61,2,[["Jo 3","Nicodemos e o novo nascimento"]]],[36,[[42,4,4],[40,2,2]],82,2,[["Jo 4","A mulher samaritana"]]],[36,[[42,5,5],[40,3,3]],82,2,[]],[37,[[39,5,6]],82,2,[["Mt 5","As bem-aventuranças"],["Mt 6","O Pai-nosso"]]],[37,[[39,7,8]],63,2,[["Mt 7","A casa na rocha"]]],[37,[[41,5,6]],88,2,[]],[37,[[41,7,7],[39,9,9]],88,2,[]],[37,[[39,10,11]],72,2,[]],[37,[[39,12,13]],108,2,[["Mt 13","Parábolas do reino"]]],[37,[[40,4,5]],84,2,[["Mc 4","A tempestade acalmada"]]],[37,[[41,8,8]],56,1,[]],[38,[[40,6,6],[39,14,14]],92,2,[]],[38,[[42,6,6]],71,1,[["Jo 6","O pão da vida"]]],[38,[[40,7,7],[39,15,15]],76,2,[]],[38,[[40,8,8],[39,16,16]],66,2,[["Mt 16","A confissão de Pedro"]]],[38,[[40,9,9],[39,17,17]],77,2,[["Mt 17","A transfiguração"]]],[38,[[41,9,9],[39,18,18]],97,2,[]],[39,[[41,10,11]],96,2,[["Lc 10","O bom samaritano"]]],[39,[[41,12,12]],59,1,[]],[39,[[41,13,13],[42,7,7]],88,2,[]],[39,[[42,8,9]],100,2,[]],[39,[[42,10,10],[41,14,14]],77,2,[["Jo 10","O bom pastor"]]],[39,[[41,15,17]],100,3,[["Lc 15","O filho pródigo"]]],[39,[[42,11,11],[41,18,18]],100,2,[["Jo 11","A ressurreição de Lázaro"]]],[39,[[39,19,19],[40,10,10]],82,2,[]],[39,[[39,20,20],[41,19,19]],82,2,[]],[40,[[42,12,12],[39,21,21]],96,2,[["Mt 21","A entrada em Jerusalém"]]],[40,[[40,11,12]],77,2,[]],[40,[[39,22,23]],85,2,[]],[40,[[41,20,21]],85,2,[]],[40,[[39,24,24],[40,13,13]],88,2,[["Mt 24","O fim dos tempos"]]],[40,[[39,25,26]],121,2,[["Mt 25","As ovelhas e os bodes"],["Mt 26","A Ceia e Getsêmani"]]],[40,[[40,14,14]],72,1,[]],[40,[[41,22,22]],71,1,[]],[40,[[42,13,14]],69,2,[["Jo 13","O lava-pés"],["Jo 14","“Eu sou o caminho”"]]],[40,[[42,15,17]],86,3,[["Jo 15","A videira"],["Jo 17","A oração sacerdotal"]]],[41,[[42,18,18],[39,27,27]],106,2,[["Mt 27","A crucificação"]]],[41,[[40,15,15],[41,23,23]],103,2,[["Lc 23","A cruz"]]],[41,[[42,19,19],[39,28,28]],62,2,[["Mt 28","A grande comissão"]]],[41,[[40,16,16],[41,24,24]],73,2,[["Lc 24","A estrada de Emaús"]]],[41,[[42,20,21]],56,2,[["Jo 20","O túmulo vazio"],["Jo 21","A restauração de Pedro"]]],[42,[[43,1,3]],99,3,[["At 1","A ascensão"],["At 2","Pentecostes"]]],[42,[[43,4,6]],94,3,[]],[42,[[43,7,8]],100,2,[["At 7","Estêvão"]]],[42,[[43,9,10]],91,2,[["At 9","A conversão de Saulo"],["At 10","Pedro e Cornélio"]]],[42,[[43,11,12],[58,1,1]],82,3,[]],[42,[[58,2,5]],81,4,[["Tg 2","Fé e obras"]]],[43,[[43,13,14],[47,1,1]],104,3,[]],[43,[[47,2,4]],81,3,[["Gl 2","Justificados pela fé"]]],[43,[[47,5,6],[43,15,15]],85,3,[["Gl 5","Liberdade e fruto do Espírito"],["At 15","O concílio de Jerusalém"]]],[44,[[43,16,17],[51,1,1]],84,3,[["At 17","Paulo em Atenas"]]],[44,[[51,2,5]],79,4,[["1Ts 4","A volta do Senhor"]]],[44,[[52,1,3],[43,18,18]],75,4,[]],[45,[[43,19,19],[45,1,2]],88,3,[]],[45,[[45,3,6]],77,4,[]],[45,[[45,7,9]],80,3,[]],[45,[[45,10,11]],67,2,[]],[45,[[45,12,14]],84,3,[["1Co 12","Um só corpo"],["1Co 13","O amor"]]],[45,[[45,15,16]],82,2,[["1Co 15","A ressurreição"]]],[45,[[46,1,4]],77,4,[]],[45,[[46,5,9]],94,5,[["2Co 5","Nova criatura"]]],[45,[[46,10,13]],86,4,[["2Co 12","A graça é suficiente"]]],[45,[[43,20,20],[44,1,2]],99,3,[]],[45,[[44,3,6]],100,4,[["Rm 3","Todos pecaram, todos são justificados"],["Rm 5","Paz com Deus"]]],[45,[[44,7,9]],97,3,[["Rm 8","Nenhuma condenação"]]],[45,[[44,10,13]],92,4,[["Rm 12","Sacrifício vivo"]]],[45,[[44,14,16]],83,3,[]],[46,[[43,21,23]],105,3,[]],[46,[[43,24,26]],86,3,[]],[46,[[43,27,28]],75,2,[["At 27","A tempestade e o naufrágio"],["At 28","Paulo em Roma"]]],[47,[[48,1,4]],98,4,[["Ef 2","Salvos pela graça"]]],[47,[[48,5,6],[50,1,1]],86,3,[["Ef 6","A armadura de Deus"],["Cl 1","A supremacia de Cristo"]]],[47,[[50,2,4],[56,1,1]],91,4,[["Fm 1","Onésimo"]]],[47,[[49,1,4]],104,4,[["Fp 2","O hino de Cristo"],["Fp 4","Alegrai-vos sempre"]]],[48,[[53,1,5]],92,5,[]],[48,[[53,6,6],[55,1,3],[59,1,1]],92,5,[["1Pe 1","Esperança viva"]]],[48,[[59,2,5]],80,4,[]],[48,[[54,1,4]],83,4,[["2Tm 3","Toda a Escritura"]]],[48,[[60,1,3],[64,1,1]],86,4,[["Jd 1","Contendei pela fé"]]],[48,[[57,1,5]],81,5,[["Hb 4","A Palavra viva"]]],[48,[[57,6,9]],89,4,[]],[48,[[57,10,11]],79,2,[["Hb 11","A galeria da fé"]]],[48,[[57,12,13],[61,1,2]],93,4,[]],[48,[[61,3,5],[62,1,1],[63,1,1]],93,5,[["1Jo 4","Deus é amor"]]],[49,[[65,1,4]],82,4,[["Ap 1","A visão de Cristo"],["Ap 2","Cartas às igrejas"]]],[49,[[65,5,9]],82,5,[["Ap 5","O Cordeiro digno"]]],[49,[[65,10,14]],85,5,[]],[49,[[65,15,18]],71,4,[]],[49,[[65,19,22]],84,4,[["Ap 21","Novos céus e nova terra"],["Ap 22","Vem, Senhor Jesus"]]]]}</script>
+<script>
+(function(){
+"use strict";
+var DATA=JSON.parse(document.getElementById('data').textContent);
+var B=DATA.B,E=DATA.E,P=DATA.P,DY=DATA.D,N=DY.length;
+var TOTCH=0;B.forEach(function(b){TOTCH+=b[2]});
+var KEY='bible365:v1';
+function pad(n){return n<10?'0'+n:''+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2],12)}
+function fmt(s,o){return parse(s).toLocaleDateString('pt-BR',o)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function $(id){return document.getElementById(id)}
+
+// ---- estado ----
+var S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+(function init(){
+  var now=new Date();now.setHours(12);
+  var def=now<new Date(2027,0,1,12)?'2027-01-01':iso(now);
+  if(!S||typeof S!=='object')S={};
+  S.start=/^\d{4}-\d\d-\d\d$/.test(S.start||'')?S.start:def;
+  S.pace=[5,6,7].indexOf(+S.pace)>-1?+S.pace:7;
+  S.fs=[0,1,2,3].indexOf(+S.fs)>-1?+S.fs:1;S.tr=['bl','bpm'].indexOf(S.tr)>-1?S.tr:'bl';S.vn=S.vn!==false;S.read=(S.read&&typeof S.read==='object')?S.read:{};
+  ['notes','fav','hl'].forEach(function(k){S[k]=(S[k]&&typeof S[k]==='object'&&!Array.isArray(S[k]))?S[k]:{}});S.rem=/^\d\d:\d\d$/.test(S.rem||'')?S.rem:'07:00';
+  S.ts=(S.ts&&typeof S.ts==='object')?S.ts:{};S.ts.state=+S.ts.state||0;S.ts.marks=+S.ts.marks||0;S.ts.notes=(S.ts.notes&&typeof S.ts.notes==='object')?S.ts.notes:{};
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+var DATES=[];
+function okDay(d){var w=d.getDay();return S.pace===7||(S.pace===6&&w!==0)||(S.pace===5&&w!==0&&w!==6)}
+function calc(){DATES=[null];var d=parse(S.start),n=0,g=0;while(n<N&&g<2000){if(okDay(d)){DATES[++n]=iso(d)}d.setDate(d.getDate()+1);g++}}
+function todayStr(){return iso(new Date())}
+function todayIdx(){var t=todayStr(),n=0;if(t<DATES[1])return 0;for(var i=1;i<=N;i++){if(DATES[i]<=t)n=i}return n}
+function daysTo(s){return Math.round((parse(s)-parse(todayStr()))/864e5)}
+
+calc();
+var sel=todayIdx()||1;
+function isRead(i){return !!S.read[i]}
+function readCount(){return Object.keys(S.read).length}
+
+// ---- formatação de leituras ----
+function ref(i,full){var d=DY[i-1],out=[],last=-1;d[1].forEach(function(r){var nm=full?B[r[0]][1]:B[r[0]][0],rg=r[1]===r[2]?r[1]:r[1]+'–'+r[2];if(r[0]===last){out[out.length-1]+=', '+rg}else{out.push(nm+' '+rg)}last=r[0]});return out.join(' · ')}
+function mins(i){return Math.max(5,Math.round(DY[i-1][2]*27/190))}
+function eraOf(i){return P[DY[i-1][0]].e}
+function hueOf(i){return E[eraOf(i)][1]}
+
+// ---- métricas ----
+function chaptersRead(){var n=0;for(var k in S.read){var d=DY[k-1];if(d)n+=d[3]}return n}
+function bookRead(){var c=B.map(function(){return 0});for(var k in S.read){var d=DY[k-1];if(!d)continue;d[1].forEach(function(r){c[r[0]]+=r[2]-r[1]+1})}return c}
+function streak(){
+  var set={};for(var k in S.read)set[S.read[k]]=1;
+  var d=new Date();d.setHours(12);if(!set[iso(d)])d.setDate(d.getDate()-1);
+  var n=0;for(var g=0;g<800;g++){var s=iso(d);if(set[s])n++;else if(okDay(d)&&s>=S.start)break;else if(s<S.start)break;d.setDate(d.getDate()-1)}
+  return n}
+
+// ---- texto do dia (arquivos por livro, carregados sob demanda) ----
+var BK={},txtTok=0,FS=[16,18,20,23];
+var TRL={p:'Presbiteriana',b:'Batista',c:'Católica',j:'Judaica'};
+var TRAD={
+0:{p:["A Confissão de Westminster (cap. 7) organiza a história bíblica em alianças: uma aliança das obras com Adão antes da queda e uma aliança da graça depois dela. Segundo a Confissão, não são duas alianças da graça diferentes em substância, mas uma só, administrada de formas diferentes ao longo do tempo.","Confissão de Fé de Westminster, cap. 7"],c:["O Catecismo diz que o relato da queda usa linguagem figurada, mas afirma um acontecimento real nas origens, o chamado pecado original (CIC 375, 390). Em Gênesis 3:15 vê o proto-Evangelho, o anúncio de que o homem não foi abandonado por Deus e venceria o mal (CIC 410). A Dei Verbum (12) pede atenção aos gêneros literários ao interpretar a Escritura.","Catecismo da Igreja Católica 375, 390, 396-400, 410; Dei Verbum 12"],j:["Rashi, no primeiro comentário da Torá, pergunta por que ela começa com a criação e não com o primeiro mandamento dado a Israel (Êxodo 12:2). Citando o Midrash, responde que Deus criou o mundo por causa da Torá e de Israel.","Rashi sobre Gênesis 1:1"]},
+1:{j:["O Talmude registra que um sábio disse que Jó nunca existiu e que a história é uma parábola. Rabi Shmuel bar Nahmani respondeu citando Jó 1:1, que dá nome e lugar ao personagem. O Talmude guarda as duas posições sem resolvê-las.","Talmude, Bava Batra 15a"]},
+2:{p:["A Confissão ensina que os sacramentos do Antigo Testamento, como a circuncisão e a Páscoa, são os mesmos em substância que os do Novo (27.5), e que o batismo vale também para os filhos de pais crentes (28.4).","Confissão de Westminster, caps. 27.5 e 28.4"],b:["Os batistas praticam o batismo de crentes por imersão, e não o de crianças. A diferença com os presbiterianos está justamente em ligar ou não a circuncisão de Abraão ao batismo dos filhos.","Baptist Faith and Message 2000, art. VII"]},
+6:{p:["A Confissão (cap. 19) divide a lei de Moisés em três partes: a lei moral, resumida nos Dez Mandamentos e ainda obrigatória; a lei cerimonial, que apontava para Cristo e foi abrogada no Novo Testamento; e a lei judicial, que expirou com o Estado de Israel.","Confissão de Westminster, cap. 19"],b:["Quanto ao quarto mandamento (Êxodo 20), a Baptist Faith and Message afirma que o primeiro dia da semana é o Dia do Senhor, uma instituição cristã que lembra a ressurreição de Cristo.","Baptist Faith and Message 2000, art. VIII"]},
+15:{j:["O Talmude registra a posição de Rabi Shmuel bar Nahmani, citando Rabi Yonatan, de que quem diz que Davi pecou com Bate-Seba está enganado, e lê o episódio de modo a inocentá-lo. É uma opinião entre outras, e não a única leitura judaica.","Talmude, Shabbat 56a"]},
+17:{j:["Na Mishná, Rabi Akiva defende Cantares dos Cantares com ênfase: todos os escritos são santos, mas Cantares é o santo dos santos. Segundo ele, se houve disputa, foi só sobre Eclesiastes.","Mishná, Yadayim 3:5"]},
+22:{j:["Jonas é lido na tarde de Yom Kippur, o Dia da Expiação. O tema do dia, arrependimento e perdão, combina com o livro.","Liturgia judaica de Yom Kippur"]},
+25:{j:["O Targum de Jônatas ligava o servo de Isaías 53 ao Messias. Rashi, na Idade Média, lê o servo como o povo de Israel, tratado como um só homem. As duas linhas existem na tradição judaica. As tradições cristãs aqui leem o servo em Cristo, como o contexto da fase indica.","Targum Jonathan; Rashi sobre Isaías 53"]},
+29:{j:["Na Bíblia judaica, Daniel fica entre os Escritos (Ketuvim), e não entre os Profetas, onde as Bíblias cristãs o colocam. O Talmude discute por que Daniel não é tratado como profeta.","Tanakh; Talmude, Megilá 3a"],c:["O cânon católico tem 46 livros no Antigo Testamento e inclui acréscimos a Daniel e a Ester que as Bíblias protestantes não trazem.","Catecismo da Igreja Católica 120"],n:["As Bíblias protestantes, usadas por presbiterianos e batistas, seguem o cânon hebraico, que é mais curto.","Text and Canon Institute"]},
+34:{c:["A Bíblia católica inclui livros como 1 e 2 Macabeus e Sabedoria, escritos depois de Malaquias, que as Bíblias protestantes não trazem. Para a tradição católica eles fazem parte do Antigo Testamento.","Catecismo da Igreja Católica 120"]},
+37:{p:["A Confissão (19.5) cita Mateus 5:17 e seguintes para afirmar que a lei moral continua obrigando os crentes. Segundo ela, os crentes estão livres da lei como aliança de obras, mas não da obrigação moral.","Confissão de Westminster, cap. 19"]},
+38:{c:["Para o Catecismo, Cristo edificou a Igreja sobre o rochedo da fé confessada por Pedro (CIC 424). A tradição católica liga também Mateus 16 ao ministério especial de Pedro e de seus sucessores (CIC 881).","Catecismo da Igreja Católica 424, 881"]},
+40:{c:["Na Eucaristia, segundo o Concílio de Trento citado pelo Catecismo, toda a substância do pão e do vinho se converte no Corpo e no Sangue de Cristo, e a Igreja chama essa mudança de transubstanciação. As aparências de pão e vinho permanecem.","Catecismo da Igreja Católica 1376"],p:["A Confissão chama a Ceia de lembrança perpétua do sacrifício de Cristo e selo dos seus benefícios, e rejeita a transubstanciação (29.6): em substância e natureza, os elementos continuam sendo pão e vinho.","Confissão de Westminster, cap. 29"],b:["A Baptist Faith and Message trata a Ceia como ordenança, e não como sacramento: um ato simbólico e de obediência que recorda a obra de Cristo, sem valor de salvação em si.","Baptist Faith and Message 2000, art. VII; Baptist Press"]},
+41:{j:["O judaísmo não reconhece Jesus como Messias, e a esperança messiânica continua aberta. Não há um documento único que fale por todas as correntes judaicas.","Posição geral do judaísmo, sem documento único"]},
+42:{p:["O batismo é para os que professam fé e também para os filhos de pais crentes (28.4). A imersão não é necessária: derramar ou aspergir água é válido (28.3).","Confissão de Westminster, cap. 28"],b:["O batismo é a imersão de um crente em água, em nome do Pai, do Filho e do Espírito Santo. Os batistas o chamam de ordenança, sem valor de salvação em si.","Baptist Faith and Message 2000, art. VII"],c:["A Igreja batiza também crianças, para a remissão dos pecados, mesmo as que não cometeram pecado pessoal, por causa do pecado original.","Catecismo da Igreja Católica 403"]},
+45:{c:["Para o Catecismo, a justificação é obra da graça do Espírito Santo, que purifica do pecado e comunica a justiça de Deus pela fé em Jesus Cristo e pelo batismo. Ela inclui a santificação de todo o ser.","Catecismo da Igreja Católica 1987 e 1995"],p:["A Confissão (cap. 11) ensina que Deus justifica os pecadores pela fé, imputando-lhes a justiça de Cristo, e não por obras nem pela justiça deles. O Breve Catecismo trata da justificação na pergunta 33.","Confissão de Westminster, cap. 11; Breve Catecismo, perg. 33"]}
+};
+function tradHtml(pi,hero){
+  var t=TRAD[pi];if(!t)return '';var h='';
+  ['p','b','c','j'].forEach(function(k){if(t[k])h+='<div class="tri"><b>'+TRL[k]+'</b><p>'+esc(t[k][0])+'</p><small>Fonte: '+esc(t[k][1])+'</small></div>'});
+  if(t.n)h+='<div class="tri"><b>Nota</b><p>'+esc(t.n[0])+'</p><small>Fonte: '+esc(t.n[1])+'</small></div>';
+  var body='<p class="tnote">Resumo feito pelo Claude a partir dos documentos citados em cada trecho. Não substitui o que um pastor, padre ou rabino diria. Só aparecem as tradições que têm uma ênfase própria nesta fase.</p><div class="trg">'+h+'</div>';
+  return hero?'<details class="ctx"><summary><span>Como as tradições leem</span></summary><div class="ctxb">'+body+'</div></details>':'<details><summary>Como as tradições leem</summary><div class="more">'+body+'</div></details>';
+}
+var EN=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalm','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+var BH=['genesis','exodus','leviticus','numbers','deuteronomy','joshua','judges','ruth','1_samuel','2_samuel','1_kings','2_kings','1_chronicles','2_chronicles','ezra','nehemiah','esther','job','psalms','proverbs','ecclesiastes','songs','isaiah','jeremiah','lamentations','ezekiel','daniel','hosea','joel','amos','obadiah','jonah','micah','nahum','habakkuk','zephaniah','haggai','zechariah','malachi','matthew','mark','luke','john','acts','romans','1_corinthians','2_corinthians','galatians','ephesians','philippians','colossians','1_thessalonians','2_thessalonians','1_timothy','2_timothy','titus','philemon','hebrews','james','1_peter','2_peter','1_john','2_john','3_john','jude','revelation'];
+function bgq(i){var p=[];DY[i-1][1].forEach(function(r){p.push(EN[r[0]]+' '+(r[1]===r[2]?r[1]:r[1]+'-'+r[2]))});return p.join('; ')}
+function updExt(){var b='https://www.biblegateway.com/passage/?search='+encodeURIComponent(bgq(sel))+'&version=',a=$('x-nvi'),c=$('x-ntlh'),h=$('x-bh'),f=DY[sel-1][1][0];if(a)a.href=b+'NVI-PT';if(c)c.href=b+'NTLH';if(h)h.href='https://biblehub.com/interlinear/'+BH[f[0]]+'/'+f[1]+'.htm'}
+var TR={bl:'Bíblia Livre (Textus Receptus), © Diego Santos, Mario Sérgio e Marco Teles, licença CC BY 4.0 Brasil. Texto obtido em eBible.org.',bpm:'Bíblia Portuguesa Mundial, domínio público, ainda em revisão. Texto obtido em eBible.org.'};
+function loadBook(b){var k=S.tr+'/'+b;if(!BK[k])BK[k]=fetch('t/'+k+'.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).catch(function(e){delete BK[k];throw e});return BK[k]}
+function vk(b,c,n){return b+'.'+c+'.'+n}
+function fmtV(v,b,c){if(v[0]===0)return '<span class="ttl">'+esc(v[1])+'</span>';var n=v[0],to=v.length===3?v[1]:n,t=v.length===3?v[2]:v[1],k=vk(b,c,n);return '<span class="v'+(S.fav[k]?' fav':'')+(S.hl[k]?' ul':'')+'" data-k="'+k+'" tabindex="0" role="button"><span class="st" title="Favorito">★</span><sup>'+(to>n?n+'–'+to:n)+'</sup><span class="vt">'+esc(t)+'</span></span>'}
+function prefetch(i){if(i<1||i>N)return;DY[i-1][1].forEach(function(r){loadBook(r[0]).catch(function(){})})}
+function applyTxtPrefs(){var c=$('txt');c.style.setProperty('--fs',FS[S.fs]+'px');$('txt-b').classList.toggle('nonum',!S.vn);$('b-vn').setAttribute('aria-pressed',S.vn);Array.prototype.forEach.call(document.querySelectorAll('#tr button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===S.tr)});$('txt-cr').textContent=TR[S.tr]}
+function renderText(){
+  updExt();var i=sel,tok=++txtTok,box=$('txt-b'),d=DY[i-1],need=[];clearSel();fillNote();
+  box.innerHTML='<p class="load">Carregando o texto…</p>';
+  d[1].forEach(function(r){if(need.indexOf(r[0])<0)need.push(r[0])});
+  Promise.all(need.map(loadBook)).then(function(bs){
+    if(tok!==txtTok)return;
+    var m={};need.forEach(function(b,k){m[b]=bs[k]});var h='';
+    d[1].forEach(function(r){for(var c=r[1];c<=r[2];c++){var vs=m[r[0]][c-1]||[];h+='<h3>'+esc(B[r[0]][1])+' '+c+'</h3><p>'+vs.map(function(v){return fmtV(v,r[0],c)}).join(' ')+'</p>'}});
+    box.innerHTML=h;prefetch(i+1);
+  }).catch(function(){if(tok!==txtTok)return;box.innerHTML='<p class="load">Não foi possível carregar o texto agora. <button class="btn sm" data-act="retry">Tentar de novo</button></p>'});
+}
+
+// ---- anotações, favoritos, sublinhados, compartilhar ----
+var SELK=[],TRN={bl:'Bíblia Livre',bpm:'Port. Mundial'},chDay={};
+DY.forEach(function(d,i){d[1].forEach(function(r){for(var c=r[1];c<=r[2];c++)chDay[r[0]+'.'+c]=i+1})});
+function pk(k){var a=k.split('.');return[+a[0],+a[1],+a[2]]}
+function cmpK(x,y){var a=pk(x),b=pk(y);return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]}
+function refOfKeys(keys){
+  var ks=keys.slice().sort(cmpK),out=[],g=null;
+  ks.forEach(function(k){var a=pk(k);
+    if(g&&g.b===a[0]&&g.c===a[1]){var l=g.r[g.r.length-1];if(a[2]===l[1]+1)l[1]=a[2];else g.r.push([a[2],a[2]])}
+    else{g={b:a[0],c:a[1],r:[[a[2],a[2]]]};out.push(g)}});
+  return out.map(function(g){return B[g.b][1]+' '+g.c+':'+g.r.map(function(r){return r[0]===r[1]?r[0]:r[0]+'–'+r[1]}).join(', ')}).join('; ')
+}
+function vEl(k){return document.querySelector('#txt-b .v[data-k="'+k+'"]')}
+function vText(k){var e=vEl(k),t=e&&e.querySelector('.vt');return t?t.textContent:''}
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2600)}
+function clearSel(){SELK.forEach(function(k){var e=vEl(k);if(e)e.classList.remove('sel')});SELK=[];updBar()}
+function updBar(){
+  var bar=$('vbar');if(!SELK.length){bar.hidden=true;return}
+  bar.hidden=false;$('vb-ref').textContent=refOfKeys(SELK);
+  var f=SELK.every(function(k){return S.fav[k]}),u=SELK.every(function(k){return S.hl[k]});
+  var bf=$('vb-fav'),bu=$('vb-ul');bf.setAttribute('aria-pressed',f);bf.textContent=f?'★ Favorito':'☆ Favoritar';bu.setAttribute('aria-pressed',u);bu.textContent=u?'Sublinhado':'Sublinhar'
+}
+function toggleSel(e){
+  var k=e.dataset.k,i=SELK.indexOf(k);
+  if(i<0){SELK.push(k);e.classList.add('sel')}else{SELK.splice(i,1);e.classList.remove('sel')}
+  updBar()
+}
+function mark(map,cls){
+  var all=SELK.every(function(k){return map[k]});
+  SELK.forEach(function(k){if(all)delete map[k];else map[k]=1;var e=vEl(k);if(e)e.classList.toggle(cls,!all)});
+  touch('marks');updBar()
+}
+function shareSel(){
+  if(!SELK.length)return;
+  var ks=SELK.slice().sort(cmpK),txt='“'+ks.map(vText).join(' ')+'” — '+refOfKeys(ks)+' ('+TRN[S.tr]+')';
+  var done=function(){toast('Copiado. Cole onde quiser.')};
+  var cp=function(){try{navigator.clipboard.writeText(txt).then(done,function(){toast('Não foi possível copiar.')})}catch(x){toast('Não foi possível copiar.')}};
+  if(navigator.share){navigator.share({text:txt}).catch(function(err){if(!err||err.name!=='AbortError')cp()})}else cp()
+}
+function fillNote(){var t=$('note-t');if(document.activeElement===t)return;t.value=S.notes[sel]||'';$('note-s').textContent='As anotações ficam salvas neste aparelho.'}
+function renderAnot(){
+  var fk=Object.keys(S.fav).sort(cmpK),uk=Object.keys(S.hl).sort(cmpK),nd=Object.keys(S.notes).map(Number).filter(function(n){return S.notes[n]}).sort(function(a,b){return a-b});
+  var bs=[];fk.concat(uk).forEach(function(k){var b=pk(k)[0];if(bs.indexOf(b)<0)bs.push(b)});
+  Promise.all(bs.map(loadBook)).catch(function(){return null}).then(function(arr){
+    var m={};if(arr)bs.forEach(function(b,i){m[b]=arr[i]});
+    function ve(k,act,lab){
+      var a=pk(k),ch=m[a[0]]&&m[a[0]][a[1]-1],t='';
+      if(ch)ch.forEach(function(v){if(v[0]===a[2]||(v.length===3&&v[0]<=a[2]&&a[2]<=v[1]))t=v[v.length-1]});
+      var dd=chDay[a[0]+'.'+a[1]];
+      return '<article class="an"><div class="anh"><b>'+esc(refOfKeys([k]))+'</b><span>Dia '+dd+'</span></div>'+(t?'<p>'+esc(t)+'</p>':'')+'<div class="ana"><button class="btn sm" data-act="open" data-day="'+dd+'">Abrir no dia</button><button class="btn sm" data-act="'+act+'" data-k="'+k+'">'+lab+'</button></div></article>'
+    }
+    var h='<h2 class="ah">Favoritos ★<small>'+fk.length+'</small></h2>'+(fk.length?fk.map(function(k){return ve(k,'unfav','Remover dos favoritos')}).join(''):'<p class="ae">Nenhum ainda. No texto do dia, toque em um versículo e escolha ☆ Favoritar.</p>');
+    h+='<h2 class="ah">Sublinhados<small>'+uk.length+'</small></h2>'+(uk.length?uk.map(function(k){return ve(k,'unul','Tirar sublinhado')}).join(''):'<p class="ae">Nenhum ainda. Toque em um versículo e escolha Sublinhar.</p>');
+    h+='<h2 class="ah">Anotações<small>'+nd.length+'</small></h2>'+(nd.length?nd.map(function(d){return '<article class="an"><div class="anh"><b>Dia '+d+' · '+esc(ref(d,true))+'</b><span>'+(DATES[d]?esc(fmt(DATES[d],{day:'numeric',month:'short'})):'')+'</span></div><p>'+esc(S.notes[d])+'</p><div class="ana"><button class="btn sm" data-act="open" data-day="'+d+'">Abrir no dia</button><button class="btn sm" data-act="delnote" data-day="'+d+'">Apagar anotação</button></div></article>'}).join(''):'<p class="ae">Nenhuma ainda. Use o campo “Minhas anotações do dia”, logo abaixo do texto.</p>');
+    $('alist').innerHTML=h
+  })
+}
+function icsEsc(x){return String(x).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function icsFold(l){var o=[];while(l.length>72){o.push(l.slice(0,72));l=' '+l.slice(72)}o.push(l);return o.join('\r\n')}
+function buildIcs(){
+  var t=todayStr(),hm=S.rem.split(':'),st=(+hm[0])*60+(+hm[1]),en=Math.min(st+15,24*60-1),
+      f=function(x){return pad(Math.floor(x/60))+pad(x%60)+'00'},stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Biblia em um ano//PT','CALSCALE:GREGORIAN','X-WR-CALNAME:Bíblia em um ano'],n=0;
+  for(var i=1;i<=N;i++){
+    if(!DATES[i]||DATES[i]<t||isRead(i))continue;
+    var ymd=DATES[i].replace(/-/g,'');n++;
+    L.push('BEGIN:VEVENT','UID:bible365-'+i+'-'+ymd+'@biblia-em-um-ano','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T'+f(st),'DTEND:'+ymd+'T'+f(en),
+      'SUMMARY:'+icsEsc('Bíblia em um ano · Dia '+i+': '+ref(i,true)),'DESCRIPTION:'+icsEsc('Leitura de hoje: '+ref(i,true)+' (cerca de '+mins(i)+' minutos).'),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora da leitura','TRIGGER:PT0M','END:VALARM','END:VEVENT')
+  }
+  L.push('END:VCALENDAR');return{n:n,txt:L.map(icsFold).join('\r\n')+'\r\n'}
+}
+function doIcs(){
+  var r=buildIcs(),m=$('ics-msg');
+  if(!r.n){m.textContent='Não há dias pendentes a partir de hoje.';return}
+  $('f-ics').value=r.txt;$('f-ics').hidden=false;$('b-icsc').hidden=false;
+  var fb=r.n+' lembretes gerados. Se o arquivo não baixar, use Copiar, cole em um arquivo de texto e salve como biblia-em-um-ano.ics.';
+  m.textContent=r.n+' lembretes gerados.';
+  var fail=function(){m.textContent=fb};
+  try{
+    if(window.claude&&claude.use){claude.use('downloads').then(function(d){
+      if(!d){fail();return}
+      d.save({filename:'biblia-em-um-ano.ics',data:r.txt}).then(function(){m.textContent=r.n+' lembretes salvos. Abra o arquivo para adicioná-los ao seu calendário.'},function(err){if(err&&err.code==='declined')m.textContent='Download cancelado. Você pode gerar de novo quando quiser.';else fail()})
+    },fail)}else{fail()}
+  }catch(x){fail()}
+  return
+}
+
+// ---- sincronização entre aparelhos (banco de dados do Claude) ----
+var SY={db:null,uid:null,on:false,server:false,pend:{},busy:false,timer:null,retry:null};
+function setSync(t){['sync-s','sync-m'].forEach(function(id){var e=$(id);if(e)e.textContent=id==='sync-m'?'Sincronização: '+t:t})}
+function touch(sec,day){
+  var n=Date.now();
+  if(sec==='note')S.ts.notes[day]=n;else S.ts[sec]=n;
+  save();qpush(sec==='note'?'n'+day:sec)
+}
+function touchAll(){
+  var n=Date.now();S.ts.state=n;S.ts.marks=n;save();qpush('state');qpush('marks');
+  Object.keys(S.notes).forEach(function(d){S.ts.notes[d]=n;qpush('n'+d)})
+}
+function qpush(key){
+  if(!SY.on)return;SY.pend[key]=1;clearTimeout(SY.timer);SY.timer=setTimeout(flush,700)
+}
+function docFor(key){
+  if(key==='state'||key==='marks')return SY.db.doc('data/users/'+SY.uid+'/'+key);
+  return SY.db.doc('data/users/'+SY.uid+'/state').collection('notes').doc(key.slice(1))
+}
+function dataFor(key){
+  if(key==='state')return{start:S.start,pace:S.pace,rem:S.rem,read:S.read,t:S.ts.state};
+  if(key==='marks')return{fav:S.fav,hl:S.hl,t:S.ts.marks};
+  var d=key.slice(1);return{text:S.notes[d]||'',t:S.ts.notes[d]||Date.now()}
+}
+function flush(){
+  if(!SY.on||!SY.server||SY.busy)return;
+  var keys=Object.keys(SY.pend);if(!keys.length){setSync('sincronizado');return}
+  SY.busy=true;setSync('sincronizando…');
+  var k=keys[0];delete SY.pend[k];
+  docFor(k).set(dataFor(k)).then(function(){SY.busy=false;flush()},function(){
+    SY.busy=false;SY.pend[k]=1;setSync('não foi possível sincronizar agora. Tentaremos de novo.');
+    clearTimeout(SY.retry);SY.retry=setTimeout(flush,15000)
+  })
+}
+function validMap(o){return o&&typeof o==='object'&&!Array.isArray(o)}
+function onRoot(snap){
+  var seenState=false,seenMarks=false,chg=false,chgMarks=false;
+  snap.docs.forEach(function(d){
+    var x=d.data()||{};
+    if(d.id==='state'){seenState=true;var rt=+x.t||0;
+      if(rt>S.ts.state&&validMap(x.read)){
+        S.start=/^\d{4}-\d\d-\d\d$/.test(x.start||'')?x.start:S.start;S.pace=[5,6,7].indexOf(+x.pace)>-1?+x.pace:S.pace;
+        S.rem=/^\d\d:\d\d$/.test(x.rem||'')?x.rem:S.rem;var first=S.ts.state===0&&Object.keys(S.read).length>0,lr=S.read;S.read=JSON.parse(JSON.stringify(x.read));S.ts.state=rt;chg=true;
+        if(first){Object.keys(lr).forEach(function(k){if(!S.read[k])S.read[k]=lr[k]});S.ts.state=Date.now();qpush('state')}}
+      else if(rt<S.ts.state&&!snap.metadata.fromCache)qpush('state')}
+    if(d.id==='marks'){seenMarks=true;var rm=+x.t||0;
+      if(rm>S.ts.marks&&validMap(x.fav)&&validMap(x.hl)){var firstM=S.ts.marks===0,lf=S.fav,lh=S.hl;S.fav=JSON.parse(JSON.stringify(x.fav));S.hl=JSON.parse(JSON.stringify(x.hl));S.ts.marks=rm;chgMarks=true;
+        if(firstM&&(Object.keys(lf).length||Object.keys(lh).length)){Object.keys(lf).forEach(function(k){S.fav[k]=1});Object.keys(lh).forEach(function(k){S.hl[k]=1});S.ts.marks=Date.now();qpush('marks')}}
+      else if(rm<S.ts.marks&&!snap.metadata.fromCache)qpush('marks')}
+  });
+  if(!snap.metadata.fromCache){
+    if(!seenState){S.ts.state=S.ts.state||Date.now();qpush('state')}
+    if(!seenMarks&&(Object.keys(S.fav).length||Object.keys(S.hl).length||S.ts.marks)){S.ts.marks=S.ts.marks||Date.now();qpush('marks')}
+    SY.server=true;clearTimeout(SY.wait)
+  }
+  if(chg){save();calc();if(sel>N)sel=N;renderPainel();if($('pane-plano').classList.contains('on'))renderPlano()}
+  if(chgMarks){save();refreshMarks();if($('pane-anot').classList.contains('on'))renderAnot()}
+  if(SY.server){var any=Object.keys(SY.pend).length;if(any)flush();else setSync('sincronizado')}
+}
+function refreshMarks(){
+  document.querySelectorAll('#txt-b .v[data-k]').forEach(function(e){var k=e.dataset.k;e.classList.toggle('fav',!!S.fav[k]);e.classList.toggle('ul',!!S.hl[k])});updBar()
+}
+function onNotes(snap){
+  var remote={},chg=false;
+  snap.docs.forEach(function(d){
+    var x=d.data()||{},day=d.id,rt=+x.t||0,lt=+S.ts.notes[day]||0;remote[day]=1;
+    if(rt>lt){
+      if(x.text)S.notes[day]=String(x.text);else delete S.notes[day];
+      S.ts.notes[day]=rt;chg=true
+    }else if(rt<lt&&!snap.metadata.fromCache)qpush('n'+day)
+  });
+  if(!snap.metadata.fromCache){
+    Object.keys(S.notes).forEach(function(d){if(!remote[d]&&S.notes[d]){S.ts.notes[d]=S.ts.notes[d]||Date.now();qpush('n'+d)}})
+  }
+  if(chg){save();fillNote();if($('pane-anot').classList.contains('on'))renderAnot()}
+  if(SY.server&&!SY.busy&&!Object.keys(SY.pend).length)setSync('sincronizado')
+}
+function startSync(){
+  if(!(window.claude&&claude.use)){setSync('só neste aparelho');return}
+  setSync('conectando…');
+  Promise.all([claude.use('db'),claude.use('user')]).then(function(r){
+    var db=r[0],user=r[1];if(!db||!user){setSync('só neste aparelho (entre na sua conta do Claude para sincronizar)');return}
+    return user.id().then(function(id){
+      if(!id){setSync('só neste aparelho (entre na sua conta do Claude para sincronizar)');return}
+      SY.db=db;SY.uid=id;SY.on=true;
+      SY.wait=setTimeout(function(){if(!SY.server)setSync('sem conexão com o servidor. Seus dados continuam salvos neste aparelho.')},10000);
+      var err=function(){SY.on=false;setSync('indisponível. Seus dados continuam salvos neste aparelho.')};
+      db.collection('data/users/'+id).onSnapshot(onRoot,err);
+      db.doc('data/users/'+id+'/state').collection('notes').onSnapshot(onNotes,err)
+    })
+  }).catch(function(){setSync('só neste aparelho')})
+}
+
+// ---- painel ----
+function pr(n,w){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function renderHero(){
+  var i=sel,d=DY[i-1],ph=P[d[0]],er=E[ph.e],t=todayIdx(),done=isRead(i);
+  var hl=d[4].map(function(h){return '<li><b>'+esc(h[0])+'</b> · '+esc(h[1])+'</li>'}).join('');
+  var dateTxt=fmt(DATES[i],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var tag=i===t?'<span class="tag">Hoje</span>':(t===0&&i===1?'<span class="tag soft">Começa em '+daysTo(DATES[1])+' dia'+(daysTo(DATES[1])===1?'':'s')+'</span>':'');
+  var pend=firstPending();
+  var el=$('hero');el.style.setProperty('--h',er[1]);
+  el.innerHTML=
+   '<div class="hero-in"><div class="hero-top"><span class="chip"><i></i>'+esc(er[0])+'</span><span class="ph">'+esc(ph.t)+' · '+esc(ph.per)+'</span></div>'+
+   '<div class="hero-main"><div class="dayno"><small>Dia</small><b>'+i+'</b><span>de '+N+'</span></div>'+
+   '<div><div class="date">'+esc(dateTxt)+' '+tag+'</div><h2 class="reading">'+esc(ref(i,true))+'</h2>'+
+   '<p class="meta">≈ '+mins(i)+' min · '+d[2]+' versículos · '+d[3]+' capítulo'+(d[3]===1?'':'s')+'</p>'+
+   (hl?'<ul class="hl" aria-label="Destaques do dia">'+hl+'</ul>':'')+
+   '<div class="actions"><button class="btn primary'+(done?' done':'')+'" data-act="toggle" data-day="'+i+'" aria-pressed="'+done+'">'+(done?'Lido ✓ (desfazer)':'Marcar como lido')+'</button>'+
+   '<button class="btn" data-act="totext">Ler o texto ↓</button></div>'+
+   '<div class="think"><b>Para pensar</b>'+esc(ph.q)+'</div></div></div></div>'+
+   '<details class="ctx"><summary><span>Contexto desta fase: '+esc(ph.t)+'</span></summary><div class="ctxb"><p class="res">'+esc(ph.res)+'</p><p>'+esc(ph.ctx)+'</p><p><b>O que observar</b></p><ul>'+ph.obs.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ul></div></details>'+
+   tradHtml(d[0],true)+'<div class="herb"><button class="btn sm" data-act="prev"'+(i<=1?' disabled':'')+'>‹ Anterior</button><button class="btn sm" data-act="next"'+(i>=N?' disabled':'')+'>Seguinte ›</button>'+
+   (t&&i!==t?'<button class="btn sm" data-act="gotoday">Ir para hoje (dia '+t+')</button>':'')+
+   (pend&&pend!==i?'<button class="btn sm" data-act="pending">Próximo pendente (dia '+pend+')</button>':'')+'</div>';
+}
+function firstPending(){for(var i=1;i<=N;i++)if(!isRead(i))return i;return 0}
+function ringSvg(p){var r=30,c=2*Math.PI*r;return '<svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="'+Math.round(p*100)+' por cento dos dias lidos"><circle cx="38" cy="38" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="38" cy="38" r="'+r+'" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(c*p).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" font-family="Hanken Grotesk,system-ui,sans-serif">'+Math.round(p*100)+'%</text></svg>'}
+function renderTiles(){
+  var rc=readCount(),ch=chaptersRead(),t=todayIdx(),st=streak(),diff=rc-t,pill,pc;
+  if(t===0){var dd=daysTo(DATES[1]);pill='Começa em '+dd+' dia'+(dd===1?'':'s');pc='idle'}
+  else if(diff>=0){pill=diff===0?'Em dia':diff+' dia'+(diff===1?'':'s')+' adiantado';pc='good'}
+  else{pill=(-diff)+' dia'+(diff===-1?'':'s')+' de atraso';pc='warn'}
+  $('sb-i').style.width=(rc/N*100).toFixed(1)+'%';$('sb-n').textContent=rc+' de '+N+' dias · '+Math.round(rc/N*100)+'%';
+  $('tiles').innerHTML=
+   '<div class="tile"><h3>Progresso</h3><div class="ring" style="margin-top:8px">'+ringSvg(rc/N)+'<div><div class="big">'+rc+'<small> / '+N+'</small></div><div class="sub">dias lidos</div></div></div></div>'+
+   '<div class="tile"><h3>Capítulos</h3><div class="big">'+pr(ch)+'<small> / '+pr(TOTCH)+'</small></div><div class="bar"><i style="width:'+(ch/TOTCH*100).toFixed(1)+'%"></i></div></div>'+
+   '<div class="tile"><h3>Sequência</h3><div class="big">'+st+'<small> dia'+(st===1?'':'s')+'</small></div><div class="sub">'+(st?'dias seguidos lendo':'Marque a leitura de hoje para começar')+'</div></div>'+
+   '<div class="tile"><h3>Situação</h3><span class="pill '+pc+'">'+pill+'</span><div class="sub">Termina em '+esc(fmt(DATES[N],{day:'numeric',month:'short',year:'numeric'}))+'</div></div>';
+}
+function renderEras(){
+  var t=todayIdx(),strip='',rows='';
+  E.forEach(function(e,ei){
+    var tot=0,rd=0,a=0,b=0;
+    P.forEach(function(p){if(p.e===ei){for(var i=p.a;i<=p.b;i++){tot++;if(isRead(i))rd++}if(!a)a=p.a;b=p.b}});
+    var pos=(t>=a&&t<=b)?((t-a+.5)/tot*100).toFixed(1)+'%':null;
+    strip+='<span style="flex:'+tot+';--h:'+e[1]+(pos?';--pos:'+pos:'')+'" class="'+(pos?'now':'')+'" title="'+esc(e[0])+'"><i style="width:'+(rd/tot*100).toFixed(1)+'%"></i></span>';
+    rows+='<div class="era" style="--h:'+e[1]+'"><span class="n">'+esc(e[0])+'</span><span class="tr"><i style="width:'+(rd/tot*100).toFixed(1)+'%"></i></span><span class="c">'+rd+' / '+tot+'</span></div>';
+  });
+  $('strip').innerHTML=strip;$('eras').innerHTML=rows;
+}
+function renderCal(){
+  var t=todayIdx(),h='';
+  for(var i=1;i<=N;i++){h+='<button style="--h:'+hueOf(i)+'" class="'+(isRead(i)?'r ':'')+(i===t?'cur ':'')+(i===sel?'sel':'')+'" data-act="open" data-day="'+i+'" aria-label="Dia '+i+', '+esc(ref(i))+(isRead(i)?', lido':'')+'" title="Dia '+i+' · '+esc(ref(i))+'"></button>'}
+  $('cal').innerHTML=h;
+}
+function renderBooks(){
+  var c=bookRead(),h='<h3>Antigo Testamento</h3>';
+  B.forEach(function(b,i){
+    if(i===39)h+='<h3>Novo Testamento</h3>';
+    var p=c[i]/b[2],hue=i<39?(i<5?18:i<17?275:i<22?150:i<27?335:205):(i<44?5:225);
+    h+='<div class="bk'+(p>=1?' full':'')+'" style="--h:'+hue+'" title="'+esc(b[1])+': '+c[i]+' de '+b[2]+' capítulos"><i style="height:'+(p*100).toFixed(0)+'%"></i><span>'+esc(b[0])+'</span></div>';
+  });
+  $('books').innerHTML=h;
+}
+function renderPainel(){renderHero();renderTiles();renderEras();renderCal();renderBooks()}
+
+// ---- plano ----
+var planEra=-1,planQ='',INDEX=[];
+(function(){for(var i=1;i<=N;i++){var d=DY[i-1],extra=[];d[1].forEach(function(r){for(var c=r[1];c<=r[2];c++){var nm=B[r[0]][1];extra.push(nm+' '+c);extra.push(B[r[0]][0]+' '+c);if(nm==='Salmos')extra.push('salmo '+c)}});
+  INDEX[i]=norm(ref(i,true)+' '+ref(i)+' '+extra.join(' ')+' dia '+i+' '+P[d[0]].t+' '+E[P[d[0]].e][0]+' '+d[4].map(function(h){return h[1]}).join(' '))}})();
+function matchSet(q){var ph=[],i;for(i=1;i<=N;i++)if(INDEX[i].indexOf(q)>-1)ph.push(i);if(ph.length)return ph;var w=q.split(/\s+/);if(w.length<2)return [];for(i=1;i<=N;i++)if(w.every(function(x){return INDEX[i].indexOf(x)>-1}))ph.push(i);return ph}
+function renderChips(){
+  $('fchips').innerHTML='<button data-act="era" data-era="-1" aria-pressed="'+(planEra===-1)+'">Tudo</button>'+E.map(function(e,i){return '<button data-act="era" data-era="'+i+'" aria-pressed="'+(planEra===i)+'">'+esc(e[0])+'</button>'}).join('');
+}
+function renderPlano(){
+  var t=todayIdx(),q=norm(planQ.trim()),h='',cur=-1,count=0,hit=q?matchSet(q):null,hs={};if(hit)hit.forEach(function(x){hs[x]=1});
+  for(var i=1;i<=N;i++){
+    var d=DY[i-1],ph=P[d[0]];
+    if(planEra>-1&&ph.e!==planEra)continue;
+    if(q&&!hs[i])continue;
+    if(d[0]!==cur){cur=d[0];h+='<div class="pgh" style="--h:'+E[ph.e][1]+'"><h3>'+esc(ph.t)+'</h3><span>'+esc(E[ph.e][0])+' · dias '+ph.a+'–'+ph.b+'</span></div>'}
+    count++;
+    h+='<div class="row'+(isRead(i)?' read':'')+(i===t?' cur':'')+'" style="--h:'+E[ph.e][1]+'"><button class="ck" data-act="toggle" data-day="'+i+'" aria-label="'+(isRead(i)?'Desmarcar':'Marcar')+' dia '+i+'" aria-pressed="'+isRead(i)+'">✓</button><button class="bd" data-act="open" data-day="'+i+'"><b>'+esc(ref(i,true))+'</b><small>'+(d[4].length?esc(d[4].map(function(x){return x[1]}).join(' · ')):esc(ph.t))+'</small></button><div class="dn"><b>Dia '+i+'</b>'+esc(fmt(DATES[i],{day:'numeric',month:'short'}))+(i===t?' · hoje':'')+'</div></div>';
+  }
+  $('plist').innerHTML=count?h:'<div class="empty">Nenhum dia encontrado para essa busca.</div>';
+}
+
+// ---- contexto ----
+function renderContexto(){
+  var h='';
+  E.forEach(function(e,ei){
+    h+='<div class="eh" style="--h:'+e[1]+'"><h2>'+esc(e[0])+'</h2><p>'+esc(e[2])+'</p></div>';
+    P.forEach(function(p){
+      if(p.e!==ei)return;
+      var n=p.b-p.a+1;
+      h+='<article class="pc" style="--h:'+e[1]+'"><header><h3>'+esc(p.t)+'</h3><span class="per">'+esc(p.per)+'</span></header><p class="res">'+esc(p.res)+'</p>'+
+       '<details><summary>Contexto e o que observar</summary><div class="more"><p>'+esc(p.ctx)+'</p><ul>'+p.obs.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ul></div></details>'+
+       '<div class="q"><b>Para pensar:</b> '+esc(p.q)+'</div>'+
+       tradHtml(P.indexOf(p),false)+'<div class="foot"><span>'+(n===1?'Dia '+p.a:'Dias '+p.a+'–'+p.b)+' · '+esc(ref(p.a))+(n>1?' … '+esc(ref(p.b)):'')+'</span><button class="btn sm" data-act="open" data-day="'+p.a+'">Ir para o dia '+p.a+'</button></div></article>';
+    });
+  });
+  $('clist').innerHTML=h;
+  var l=[];for(var i=1;i<=N;i++)l.push(i);
+  l.sort(function(a,b){return DY[b-1][2]-DY[a-1][2]});
+  $('longest').textContent='Os trechos mais longos são o dia '+l[0]+' ('+ref(l[0],true)+', cerca de '+mins(l[0])+' minutos) e os dias '+l[1]+' e '+l[2]+'. Se precisar, divida esses dias em duas leituras.';
+}
+
+// ---- navegação ----
+var TABS=['painel','plano','contexto','anot','guia'];
+function showTab(t,noHash){
+  if(TABS.indexOf(t)<0)t='painel';
+  TABS.forEach(function(k){$('pane-'+k).classList.toggle('on',k===t)});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
+  if(!noHash){try{if(location.hash!=='#'+t)location.hash=t}catch(e){}}
+  if(t==='plano')renderPlano();
+  if(t==='anot')renderAnot();
+  if(t!=='painel')clearSel();
+}
+function go(i){var old=sel;sel=Math.max(1,Math.min(N,i));showTab('painel');renderPainel();if(sel!==old)renderText();var h=$('hero');try{h.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function toggle(i){if(isRead(i))delete S.read[i];else S.read[i]=todayStr();touch('state');renderPainel();if($('pane-plano').classList.contains('on'))renderPlano()}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,day=+t.dataset.day;
+  if(a==='tab')showTab(t.dataset.tab);
+  else if(a==='toggle')toggle(day||sel);
+  else if(a==='open')go(day);
+  else if(a==='prev')go(sel-1);
+  else if(a==='next')go(sel+1);
+  else if(a==='gotoday')go(todayIdx()||1);
+  else if(a==='pending')go(firstPending());
+  else if(a==='era'){planEra=+t.dataset.era;renderChips();renderPlano()}
+  else if(a==='totext'){try{$('txt').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}}
+  else if(a==='retry'){renderText()}
+  else if(a==='fs+'||a==='fs-'){S.fs=Math.max(0,Math.min(3,S.fs+(a==='fs+'?1:-1)));save();applyTxtPrefs()}
+  else if(a==='vn'){S.vn=!S.vn;save();applyTxtPrefs()}
+  else if(a==='tr'){if(t.dataset.v!==S.tr){S.tr=t.dataset.v;save();applyTxtPrefs();renderText()}}
+  else if(a==='vfav'){mark(S.fav,'fav')}
+  else if(a==='vul'){mark(S.hl,'ul')}
+  else if(a==='vshare'){shareSel()}
+  else if(a==='vclose'){clearSel()}
+  else if(a==='unfav'){delete S.fav[t.dataset.k];touch('marks');renderAnot()}
+  else if(a==='unul'){delete S.hl[t.dataset.k];touch('marks');renderAnot()}
+  else if(a==='delnote'){if(t.dataset.arm){delete S.notes[day];touch('note',day);renderAnot()}else{t.dataset.arm=1;t.textContent='Toque de novo para apagar'}}
+  else if(a==='ics'){doIcs()}
+  else if(a==='icscopy'){var q=$('f-ics');q.select();try{navigator.clipboard.writeText(q.value).then(function(){$('ics-msg').textContent='Conteúdo copiado.'},function(){$('ics-msg').textContent='Selecione o texto acima e copie manualmente.'})}catch(x){$('ics-msg').textContent='Selecione o texto acima e copie manualmente.'}}
+  else if(a==='settings'){openSettings()}
+  else if(a==='close'){closeSettings()}
+  else if(a==='export'){$('f-bk').value=btoa(unescape(encodeURIComponent(JSON.stringify({s:S.start,p:S.pace,r:S.read,n:S.notes,f:S.fav,h:S.hl,m:S.rem}))));msg('Código gerado. Guarde-o em um lugar seguro.')}
+  else if(a==='copy'){var v=$('f-bk').value;if(!v){msg('Gere o código primeiro.');return}try{navigator.clipboard.writeText(v).then(function(){msg('Código copiado.')},function(){msg('Não foi possível copiar. Selecione o texto e copie manualmente.')})}catch(x){msg('Não foi possível copiar. Selecione o texto e copie manualmente.')}}
+  else if(a==='import'){try{var o=JSON.parse(decodeURIComponent(escape(atob($('f-bk').value.trim()))));if(!o||typeof o.r!=='object')throw 0;S.start=/^\d{4}-\d\d-\d\d$/.test(o.s)?o.s:S.start;S.pace=[5,6,7].indexOf(+o.p)>-1?+o.p:7;S.read=o.r;if(o.n&&typeof o.n==='object')S.notes=o.n;if(o.f&&typeof o.f==='object')S.fav=o.f;if(o.h&&typeof o.h==='object')S.hl=o.h;if(/^\d\d:\d\d$/.test(o.m||''))S.rem=o.m;touchAll();calc();fillSettings();renderAll();msg('Progresso restaurado.')}catch(x){msg('Código inválido. Confira se colou tudo.')}}
+  else if(a==='reset'){if(t.dataset.arm){S.read={};touch('state');renderAll();t.textContent='Zerar progresso';delete t.dataset.arm;msg('Progresso zerado.')}else{t.dataset.arm=1;t.textContent='Toque de novo para confirmar'}}
+});
+function msg(s){$('bk-msg').textContent=s}
+function fillSettings(){$('f-start').value=S.start;$('f-pace').value=S.pace;$('f-rt').value=S.rem}
+function openSettings(){fillSettings();msg('');var r=$('b-reset');r.textContent='Zerar progresso';delete r.dataset.arm;$('ov').classList.add('on')}
+function closeSettings(){$('ov').classList.remove('on')}
+$('ov').addEventListener('click',function(e){if(e.target===this)closeSettings()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSettings()});
+$('f-rt').addEventListener('change',function(){if(/^\d\d:\d\d$/.test(this.value)){S.rem=this.value;touch('state');$('f-ics').hidden=true;$('b-icsc').hidden=true;$('ics-msg').textContent=''}});
+$('note-t').addEventListener('input',function(){var v=this.value;if(v.trim())S.notes[sel]=v;else delete S.notes[sel];touch('note',sel);$('note-s').textContent=SY.on?'Salvo e sincronizado.':'Salvo neste aparelho.'});
+$('txt-b').addEventListener('click',function(e){var v=e.target.closest('.v[data-k]');if(!v)return;var g=window.getSelection&&window.getSelection();if(g&&String(g).length>0)return;toggleSel(v)});
+$('txt-b').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var v=e.target.closest&&e.target.closest('.v[data-k]');if(!v)return;e.preventDefault();toggleSel(v)});
+$('f-start').addEventListener('change',function(){if(/^\d{4}-\d\d-\d\d$/.test(this.value)){S.start=this.value;touch('state');calc();sel=todayIdx()||1;renderAll()}});
+$('f-pace').addEventListener('change',function(){S.pace=+this.value;touch('state');calc();sel=Math.min(sel,N);renderAll()});
+$('q').addEventListener('input',function(){planQ=this.value;renderPlano()});
+window.addEventListener('hashchange',function(){showTab((location.hash||'').slice(1),true)});
+
+function renderAll(){renderPainel();renderText();if($('pane-plano').classList.contains('on'))renderPlano()}
+renderChips();renderContexto();renderPainel();applyTxtPrefs();renderText();
+showTab((location.hash||'').slice(1)||'painel',true);
+startSync();
+})();
+</script>
+</body>
+</html>
